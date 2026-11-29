@@ -52,13 +52,13 @@ export const ABOUT = {
         ],
       },
       {
-        name: "Dwayne Doe",
+        name: "Soji Adewara",
         title: "Senior Designer",
         image: "/assets/team/team-2.jpg",
         bio: [
-          "Dwayne develops each design from schematic plans to coordinated drawings and a schedule of selections for materials, finishes and systems.",
-          "He keeps the design tied to the budget, working with the estimating team so that every choice is made with its cost in front of you.",
-          "Dwayne brings owners into each decision, so the finished building reflects their priorities as well as the team's craft.",
+          "Soji develops each design from schematic plans to coordinated drawings and a schedule of selections for materials, finishes and systems.",
+          "Soji keeps the design tied to the budget, working with the estimating team so that every choice is made with its cost in front of you.",
+          "Soji brings owners into each decision, so the finished building reflects their priorities as well as the team's craft.",
         ],
       },
       {
