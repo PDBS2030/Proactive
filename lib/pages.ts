@@ -53,12 +53,12 @@ export const ABOUT = {
       },
       {
         name: "Soji Adewara",
-        title: "Senior Designer",
+        title: "Project Manager",
         image: "/assets/team/team-2.jpg",
         bio: [
-          "Soji develops each design from schematic plans to coordinated drawings and a schedule of selections for materials, finishes and systems.",
-          "Soji keeps the design tied to the budget, working with the estimating team so that every choice is made with its cost in front of you.",
-          "Soji brings owners into each decision, so the finished building reflects their priorities as well as the team's craft.",
+          "Soji is the single point of contact for clients from the first meeting to handover, and reports regularly on cost, schedule and quality.",
+          "Soji coordinates the design team, the trades and the site, and prices every change before it goes ahead so you decide with the facts in front of you.",
+          "Soji leads the final inspection and handover, making sure you receive training, documentation and warranty support.",
         ],
       },
       {
@@ -73,12 +73,12 @@ export const ABOUT = {
       },
       {
         name: "Emily Bright",
-        title: "Project Manager",
+        title: "Senior Designer",
         image: "/assets/team/team-4.jpg",
         bio: [
-          "Emily is the single point of contact for clients from the first meeting to handover, and reports regularly on cost, schedule and quality.",
-          "She coordinates the design team, the trades and the site, and prices every change before it goes ahead so you decide with the facts in front of you.",
-          "Emily leads the final inspection and handover, making sure you receive training, documentation and warranty support.",
+          "Emily develops each design from schematic plans to coordinated drawings and a schedule of selections for materials, finishes and systems.",
+          "Emily keeps the design tied to the budget, working with the estimating team so that every choice is made with its cost in front of you.",
+          "Emily brings owners into each decision, so the finished building reflects their priorities as well as the team's craft.",
         ],
       },
     ],
