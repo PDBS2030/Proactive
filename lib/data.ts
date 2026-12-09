@@ -7,8 +7,8 @@ export const NAV = [
 ] as const;
 
 export const HERO = {
-  title: "We are redefining how America builds",
-  intro: "Any scope. Any size. One connected flow.",
+  title: "Creating Landmark Projects Through Integrated Design-Build Leadership",
+  intro: "Proactive combines strategic planning, architectural excellence, and construction expertise to deliver projects with certainty, quality, and value.",
   alt: "Aerial views of a glass tower, a house with a pool and a timber frame going up.",
 };
 

@@ -137,7 +137,7 @@ export function Hero() {
           <div className="flex max-w-[70rem] flex-col gap-7 pt-[6.25rem] pb-16 min-[768px]:px-10 min-[768px]:pt-[8.75rem] min-[768px]:pb-20">
             <div className="flex flex-col gap-4">
               <h1
-                className={`max-w-[62.5rem] font-sans text-[34px] leading-none font-extralight tracking-normal break-words text-white normal-case [text-wrap:initial] min-[768px]:text-[56px] min-[1025px]:text-[76px] min-[1025px]:leading-[.92] ${textShadow}`}
+                className={`max-w-[62.5rem] font-sans text-[34px] leading-none font-extralight tracking-normal break-words text-white normal-case [text-wrap:initial] min-[768px]:text-[46px] min-[1025px]:text-[60px] min-[1025px]:leading-[.98] ${textShadow}`}
               >
                 <span ref={titleRef} aria-label={HERO.title} className="flex flex-wrap items-baseline will-change-[transform,opacity]">
                   {words.map((w, i) => (
