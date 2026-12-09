@@ -80,19 +80,19 @@ export default async function Overview() {
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
         <TodayLabel fallback={dateText} className="text-[12px] font-semibold tracking-[.22em] text-gold uppercase" />
         <Greeting className="mt-3 font-sans text-[44px] leading-[1.02] font-extralight tracking-[-.01em] min-[700px]:text-[72px]" />
-        <p className="mt-4 max-w-[52ch] font-mulish text-[18px] leading-[1.55] text-white/85">
-          {unread.length > 0 ? (
-            <>
-              <Link href="/admin/messages" className="text-gold underline underline-offset-4">
-                {unread.length} new {unread.length === 1 ? "message" : "messages"}
-              </Link>{" "}
-              {unread.length === 1 ? "is" : "are"} waiting.{" "}
-            </>
-          ) : (
-            "The inbox is clear. "
-          )}
-          {upcoming[0] ? `Next up: ${upcoming[0].title}, ${new Date(`${upcoming[0].date}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" })}.` : "Nothing is scheduled yet."}
-        </p>
+        {(unread.length > 0 || upcoming[0]) && (
+          <p className="mt-4 max-w-[52ch] font-mulish text-[18px] leading-[1.55] text-white/85">
+            {unread.length > 0 && (
+              <>
+                <Link href="/admin/messages" className="text-gold underline underline-offset-4">
+                  {unread.length} new {unread.length === 1 ? "message" : "messages"}
+                </Link>{" "}
+                {unread.length === 1 ? "is" : "are"} waiting.{" "}
+              </>
+            )}
+            {upcoming[0] && `Next up: ${upcoming[0].title}, ${new Date(`${upcoming[0].date}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" })}.`}
+          </p>
+        )}
       </section>
 
       {/* four numbers that count up */}
