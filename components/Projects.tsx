@@ -15,6 +15,13 @@ const TAB_BG = [
   "",
 ];
 
+/** How many category cards show next to "Explore Projects"; any more are reached with the faint arrows. */
+const CATEGORY_WINDOW = 4;
+
+/** The arrows are only for wide screens, where the strip is a row: barely there until the pointer is close, and gone when there is nothing more that way. */
+const arrow =
+  "absolute top-1/2 z-2 hidden h-8 w-4 -translate-y-1/2 cursor-pointer place-items-center text-white/30 transition-colors duration-300 outline-none hover:text-white/80 focus-visible:text-white focus-visible:outline-1 focus-visible:outline-white/60 disabled:pointer-events-none disabled:opacity-0 min-[768px]:grid";
+
 function Gallery({ folder }: { folder: string }) {
   let n = 0;
   return GALLERY_LAYOUT.map((slide, si) => (
@@ -54,6 +61,7 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
   const [fading, setFading] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
+  const [start, setStart] = useState(0);
   const [offset, setOffset] = useState(0);
   const [max, setMax] = useState(0);
   const [viewportW, setViewportW] = useState(0);
@@ -105,6 +113,11 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
   const active = hovered ?? focused ?? selected;
   const tab = PROJECT_TABS[selected];
 
+  // "Explore Projects" stays put; the categories after it slide through a window, so five cards show at any time on wide screens
+  const slides = Math.max(0, PROJECT_TABS.length - 1 - CATEGORY_WINDOW);
+  const inWindow = (i: number) => i === 0 || (i - 1 >= start && i - 1 < start + CATEGORY_WINDOW);
+  const reveal = (i: number) => setStart((s) => (i === 0 ? s : Math.min(Math.max(s, i - CATEGORY_WINDOW), i - 1)));
+
   return (
     <section className="relative z-4 bg-[#ececf0] px-4 py-16 min-[768px]:px-[124px] min-[768px]:py-[110px]">
       <div className="mx-auto w-full max-w-[1680px] [container-type:inline-size]">
@@ -135,14 +148,16 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
                 if (!d) return;
                 e.preventDefault();
                 const next = (i + d + PROJECT_TABS.length) % PROJECT_TABS.length;
-                tabRefs.current[next]?.focus();
+                reveal(next);
+                requestAnimationFrame(() => tabRefs.current[next]?.focus());
                 select(next);
               }}
               className={cn(
                 "relative flex min-h-16 cursor-pointer items-center justify-center border-t border-[rgba(162,194,223,.35)] px-[1.6cqw] text-center text-[17px] leading-[1.22] tracking-[.015em] transition-colors duration-300 outline-none",
                 "min-[768px]:min-h-0 min-[768px]:border-t-0 min-[768px]:border-l min-[768px]:text-[length:clamp(14px,1.28cqw,24px)]",
+                !inWindow(i) && "min-[768px]:hidden",
                 i === 0 && "border-t-0 font-medium min-[768px]:border-l-0",
-                TAB_BG[i],
+                TAB_BG[i === 0 ? 0 : inWindow(i) ? i - start : i],
                 active === i || i === 0 ? "text-white" : "text-[#a2c2df]",
               )}
             >
@@ -156,6 +171,32 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
               />
             </button>
           ))}
+          {slides > 0 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous categories"
+                disabled={start === 0}
+                onClick={() => setStart((s) => Math.max(0, s - 1))}
+                className={cn(arrow, "min-[768px]:left-[20%]")}
+              >
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true">
+                  <path d="M6 1 1 6l5 5" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label="More categories"
+                disabled={start >= slides}
+                onClick={() => setStart((s) => Math.min(slides, s + 1))}
+                className={cn(arrow, "min-[768px]:right-0")}
+              >
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true">
+                  <path d="M1 1l5 5-5 5" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
+              </button>
+            </>
+          )}
         </div>
 
         <div className="mt-4 flex flex-col gap-2 font-sans min-[768px]:mt-[1.65cqw] min-[768px]:flex-row min-[768px]:items-stretch min-[768px]:gap-[.75cqw]">
@@ -191,7 +232,7 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
               )}
               style={{ transform: `translateX(${-offset}px)` }}
             >
-              <Gallery folder={PROJECT_TABS[shown].key} />
+              <Gallery folder={PROJECT_TABS[shown].folder ?? PROJECT_TABS[shown].key} />
             </div>
           </div>
           {offset > 0 && (

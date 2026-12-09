@@ -39,8 +39,8 @@ export const OFFERINGS = {
   ],
 };
 
-/** `key` names the photo folder under /assets/gallery. `soon` marks a tab whose own projects and photos are not in yet. */
-export type ProjectTab = { key: string; label: string; featured: string; soon?: boolean };
+/** `key` names the tab; its photos are in /assets/gallery/<folder, or the key>. `soon` marks a tab whose own projects and photos are not in yet. */
+export type ProjectTab = { key: string; label: string; featured: string; folder?: string; soon?: boolean };
 
 export const PROJECT_TABS: ProjectTab[] = [
   { key: "explore", label: "Explore Projects", featured: "450 W 17th Street – New York" },
@@ -48,6 +48,7 @@ export const PROJECT_TABS: ProjectTab[] = [
   { key: "commercial", label: "Commercial/Office", featured: "IKEN Academy - NYC" },
   { key: "loft", label: "Healthcare", featured: "Projects coming soon", soon: true },
   { key: "landmark", label: "Religious", featured: "Projects coming soon", soon: true },
+  { key: "education", label: "Education", featured: "Projects coming soon", folder: "commercial", soon: true },
 ];
 
 /** Slide layout of every gallery: a large photo, then pairs, as on the reference site. */
