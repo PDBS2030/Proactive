@@ -7,7 +7,7 @@ import { getProjects } from "@/lib/db";
 
 export const metadata: Metadata = pageMeta({
   title: "Projects",
-  description: "Residential, loft and industrial conversions, landmark and brownstone, and commercial projects designed and built by PDBS across Maryland and DC.",
+  description: "Commercial and office, healthcare, hospitality and retail, religious and residential projects designed and built by PDBS across Maryland and DC.",
   path: "/projects",
 });
 

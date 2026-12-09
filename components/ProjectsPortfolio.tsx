@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { SERVICE_LINE, projectPlace, projectSlug, type Project, type Region } from "@/lib/pages";
+import { SECTORS, SERVICE_LINE, projectPlace, projectSlug, type Project, type Region } from "@/lib/pages";
 import { cn } from "@/lib/cn";
 import { HERO_H1 } from "@/lib/heroType";
 import { ui } from "@/components/PageIntro";
@@ -102,7 +102,7 @@ export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
   const [mobile, setMobile] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
-  const typeOptions = useMemo(() => [...new Set(projects.map((p) => p.sector))].sort(), [projects]);
+  const typeOptions = SECTORS;
   const placeGroups = useMemo<Group[]>(
     () =>
       REGIONS.map((r) => ({

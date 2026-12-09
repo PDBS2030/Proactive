@@ -5,8 +5,8 @@ import { saveProject } from "../../../actions";
 import { Field, ghost, input, Notice, Page, primary } from "../../../ui";
 import { CATEGORY_TAB, getProjects, readDb } from "@/lib/db";
 import { mediaReady } from "@/lib/media";
+import { SECTORS } from "@/lib/pages";
 
-const SECTORS = ["Residential", "Loft & industrial conversions", "Landmark & brownstone", "Commercial"];
 const REGIONS = ["Maryland", "DC"];
 const SERVICES = ["Architecture & Design", "Design-Build", "Construction Management"];
 

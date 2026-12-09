@@ -7,10 +7,9 @@ import { redirect } from "next/navigation";
 import { credentialsOk, endSession, isAdmin, startSession } from "@/lib/admin-auth";
 import { FEATURE_TABS } from "@/lib/data";
 import { CATEGORY_TAB, getNews, getProjects, readDb, update, type NewsItem } from "@/lib/db";
-import { PROJECTS, type Project, type Region, type Sector, type ServiceType } from "@/lib/pages";
+import { PROJECTS, SECTORS, type Project, type Region, type ServiceType } from "@/lib/pages";
 import { youtubeId, type Video } from "@/lib/video";
 
-const SECTORS: Sector[] = ["Residential", "Loft & industrial conversions", "Landmark & brownstone", "Commercial"];
 const REGIONS: Region[] = ["Maryland", "DC"];
 const SERVICES: ServiceType[] = ["Architecture & Design", "Design-Build", "Construction Management"];
 

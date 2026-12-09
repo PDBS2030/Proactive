@@ -7,6 +7,7 @@ import { Greeting, TodayLabel } from "../LocalTime";
 import { Icons } from "../icons";
 import { grid, Panel } from "../ui";
 import { FEATURE_TABS } from "@/lib/data";
+import { SECTORS } from "@/lib/pages";
 import { getNews, getProjects, onHost, readDb } from "@/lib/db";
 
 const count = <T,>(items: T[], key: (i: T) => string, order: string[]) => order.map((label) => ({ label, value: items.filter((i) => key(i) === label).length }));
@@ -38,7 +39,7 @@ export default async function Overview() {
   });
   const perDay = days.map((d) => db.messages.filter((m) => m.at.slice(0, 10) === d).length);
 
-  const sectors = count(projects, (p) => p.sector, ["Residential", "Loft & industrial conversions", "Landmark & brownstone", "Commercial"]);
+  const sectors = count(projects, (p) => p.sector, SECTORS);
   const services = count(projects, (p) => p.service, ["Architecture & Design", "Design-Build", "Construction Management"]);
   const regions = count(projects, (p) => p.region, ["Maryland", "DC"]);
 

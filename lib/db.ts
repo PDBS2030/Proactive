@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { INSIGHTS, PROJECT_TABS } from "@/lib/data";
-import { PROJECTS, projectSlug, type Project, type Sector } from "@/lib/pages";
+import { PROJECTS, normalizeSector, projectSlug, type Project, type Sector } from "@/lib/pages";
 import type { Video } from "@/lib/video";
 
 import { cacheLife, cacheTag } from "next/cache";
@@ -47,12 +47,13 @@ type Db = {
   videos: Video[];
 };
 
-/** The four categories are the four category tabs of the home page gallery; each has exactly one featured property. */
+/** The five project types are the five category tabs of the home page gallery; each has exactly one featured property. */
 export const CATEGORY_TAB: Record<Sector, string> = {
+  "Commercial/Office": "commercial",
+  Healthcare: "healthcare",
+  "Hospitality/Retail": "hospitality",
+  Religious: "religious",
   Residential: "residential",
-  "Loft & industrial conversions": "loft",
-  "Landmark & brownstone": "landmark",
-  Commercial: "commercial",
 };
 
 const FILE = path.join(process.cwd(), "data", "db.json");
@@ -114,7 +115,7 @@ async function readPublic(): Promise<Omit<Db, "messages">> {
 /* ── what the rest of the site reads ── */
 
 export async function getProjects(): Promise<Project[]> {
-  return (await readPublic()).projects ?? PROJECTS;
+  return ((await readPublic()).projects ?? PROJECTS).map((p) => ({ ...p, sector: normalizeSector(p.sector) }));
 }
 
 const defaultNews = (): NewsItem[] =>
