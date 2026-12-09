@@ -22,7 +22,7 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
 
   return (
     <Page title={isNew ? "Add a project" : "Edit project"} lead="Fill in the property, add its photographs, and tick “Featured property” at the foot if it should be the one featured for its category.">
-      {error && <Notice tone="bad">A title, a street name and a city are needed.</Notice>}
+      {error && <Notice tone="bad">Every field is needed except the size, the large photograph and the featured box.</Notice>}
       <form action={saveProject} className="grid gap-5 border border-[#082b52]/15 bg-white p-6 min-[700px]:grid-cols-2 min-[700px]:p-8">
         <input type="hidden" name="id" value={p?.id ?? ""} />
         <input type="hidden" name="imagePath" value={p?.image ?? ""} />
@@ -59,13 +59,13 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
           </select>
         </Field>
         <Field id="year" name="Year">
-          <input id="year" name="year" type="number" min={1900} max={2100} defaultValue={p?.year ?? new Date().getFullYear()} className={input} />
+          <input id="year" name="year" type="number" required min={1900} max={2100} defaultValue={p?.year ?? new Date().getFullYear()} className={input} />
         </Field>
         <Field id="size" name="Size">
           <input id="size" name="size" placeholder="e.g. 3,800 sq ft" defaultValue={p?.size} className={input} />
         </Field>
         <Field id="scope" name="Short description" className="min-[700px]:col-span-2">
-          <input id="scope" name="scope" placeholder="e.g. New residence, designed and built" defaultValue={p?.scope} className={input} />
+          <input id="scope" name="scope" required placeholder="e.g. New residence, designed and built" defaultValue={p?.scope} className={input} />
         </Field>
 
         <Field id="image" name="Card photograph">
@@ -73,7 +73,7 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.image} alt="" className="mt-2 h-28 w-44 bg-[#e6ebf2] object-cover" />
           )}
-          <UploadField id="image" name="image" accept="image/jpeg,image/png,image/webp" direct={direct} maxMb={8} />
+          <UploadField id="image" name="image" accept="image/jpeg,image/png,image/webp" direct={direct} maxMb={8} required={!p?.image} />
           <span className="mt-1 block text-[13px] text-[#082b52]/60">Leave empty to keep the current one.</span>
         </Field>
         <Field id="hero" name="Large photograph for the project's own page (optional)">

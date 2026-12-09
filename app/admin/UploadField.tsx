@@ -9,7 +9,7 @@ import { input } from "./ui";
  * store and the form only carries its address, so size limits of the site's server never apply. On the developer's
  * machine it is an ordinary file input that the form sends along.
  */
-export function UploadField({ id, name, accept, direct, maxMb }: { id: string; name: string; accept: string; direct: boolean; maxMb: number }) {
+export function UploadField({ id, name, accept, direct, maxMb, required = false }: { id: string; name: string; accept: string; direct: boolean; maxMb: number; required?: boolean }) {
   const [url, setUrl] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [percent, setPercent] = useState(0);
@@ -21,7 +21,7 @@ export function UploadField({ id, name, accept, direct, maxMb }: { id: string; n
     gate.current?.setCustomValidity(state === "busy" ? "Wait for the upload to finish." : "");
   }, [state]);
 
-  if (!direct) return <input id={id} name={name} type="file" accept={accept} className={`${input} !py-2`} />;
+  if (!direct) return <input id={id} name={name} type="file" accept={accept} required={required} className={`${input} !py-2`} />;
 
   async function choose(file: File | undefined) {
     if (!file) return;
@@ -51,7 +51,7 @@ export function UploadField({ id, name, accept, direct, maxMb }: { id: string; n
 
   return (
     <>
-      <input id={id} type="file" accept={accept} onChange={(e) => choose(e.target.files?.[0])} className={`${input} !py-2`} />
+      <input id={id} type="file" accept={accept} required={required} onChange={(e) => choose(e.target.files?.[0])} className={`${input} !py-2`} />
       <input type="hidden" name={`${name}Url`} value={url} />
       <input ref={gate} aria-hidden="true" tabIndex={-1} className="sr-only" value="" readOnly />
       {state === "busy" && (

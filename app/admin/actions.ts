@@ -90,7 +90,10 @@ export async function saveProject(form: FormData) {
   const title = text(form, "title", 120);
   const city = text(form, "city", 80);
   const street = text(form, "street", 120);
-  if (!title || !street || !city) redirect(id ? `/admin/projects/${id}?error=1` : "/admin/projects/new?error=1");
+  const scope = text(form, "scope", 200);
+  const year = Number(text(form, "year", 4));
+  const image = (await picture(form, "image", text(form, "imagePath", 300))) || existing?.image || "";
+  if (!title || !street || !city || !scope || !image || !(year >= 1900 && year <= 2100)) redirect(id ? `/admin/projects/${id}?error=1` : "/admin/projects/new?error=1");
   const project: Project = {
     id: existing?.id ?? `p${Date.now()}`,
     title,
@@ -99,11 +102,11 @@ export async function saveProject(form: FormData) {
     region: pick(form, "region", REGIONS),
     sector: pick(form, "sector", SECTORS),
     service: pick(form, "service", SERVICES),
-    image: (await picture(form, "image", text(form, "imagePath", 300))) || existing?.image || "/assets/gallery/residential/1.jpg",
+    image,
     hero: (await picture(form, "hero", text(form, "heroPath", 300))) || undefined,
-    year: Math.min(2100, Math.max(1900, Number(text(form, "year", 4)) || new Date().getFullYear())),
+    year,
     size: text(form, "size", 60),
-    scope: text(form, "scope", 200),
+    scope,
   };
   await update((db) => {
     // the sample projects in the code only fill the site until the first real project is saved; from then on the saved list is the whole list
