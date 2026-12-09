@@ -145,7 +145,7 @@ export async function getFeaturedLines(): Promise<Record<string, { line: string;
   const projects = db.projects ?? PROJECTS;
   const lines: Record<string, { line: string; href: string }> = {};
   for (const tab of PROJECT_TABS) {
-    const chosen = projects.find((p) => p.id === db.featured[tab.key]);
+    const chosen = projects.find((p) => p.id === (db.featured[tab.key] ?? tab.projectId));
     // the line links to the chosen project's own page; with none chosen it goes to all the projects
     lines[tab.key] = chosen ? { line: `${chosen.title} – ${chosen.city}`, href: `/projects/${projectSlug(chosen)}` } : { line: tab.featured, href: "/projects" };
   }

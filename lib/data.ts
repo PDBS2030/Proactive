@@ -39,16 +39,16 @@ export const OFFERINGS = {
   ],
 };
 
-/** `key` names the tab; its photos are in /assets/gallery/<folder, or the key>. */
-export type ProjectTab = { key: string; label: string; featured: string; folder?: string };
+/** `key` names the tab; `projectId` is the real project shown as featured until one is picked in the admin; its photos are in /assets/gallery/<folder, or the key>. */
+export type ProjectTab = { key: string; label: string; featured: string; folder?: string; projectId?: string };
 
 export const PROJECT_TABS: ProjectTab[] = [
-  { key: "explore", label: "Explore Projects", featured: "450 W 17th Street – New York" },
-  { key: "residential", label: "Residential", featured: "Faith Lane, Ardsley – New York" },
-  { key: "commercial", label: "Commercial/Office", featured: "IKEN Academy - NYC" },
+  { key: "explore", label: "Explore Projects", featured: "Projects coming soon", projectId: "p3" },
+  { key: "residential", label: "Residential", featured: "Projects coming soon", projectId: "p1" },
+  { key: "commercial", label: "Commercial/Office", featured: "Projects coming soon", projectId: "p10" },
   { key: "healthcare", label: "Healthcare", featured: "Projects coming soon", folder: "loft" },
   { key: "religious", label: "Religious", featured: "Projects coming soon", folder: "landmark" },
-  { key: "hospitality", label: "Hospitality/Retail", featured: "Projects coming soon", folder: "commercial" },
+  { key: "hospitality", label: "Hospitality/Retail", featured: "Projects coming soon", folder: "commercial", projectId: "p12" },
 ];
 
 /** The five categories that each have one featured property in the admin ("Explore Projects" is only where the gallery starts). */
