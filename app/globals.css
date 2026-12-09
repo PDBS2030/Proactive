@@ -443,3 +443,18 @@ section[data-paused="true"] .hero-progress { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .collage-in { animation: none; }
 }
+
+/* the story editor in the dashboard: the page looks as the story will, in the site's own type */
+.story-editor { font-family: var(--f-mulish), var(--f-hanken), sans-serif; font-size: 17px; line-height: 1.7; color: #082b52; }
+.story-editor > * + * { margin-top: 1em; }
+.story-editor p.is-editor-empty:first-child::before { content: "Write the story here…"; color: rgba(8, 43, 82, .4); float: left; height: 0; pointer-events: none; }
+.story-editor h2 { font-family: var(--f-jost), var(--f-hanken), sans-serif; font-size: 26px; line-height: 1.2; text-transform: uppercase; color: #082b52; margin-top: 1.4em; }
+.story-editor h3 { font-family: var(--f-jost), var(--f-hanken), sans-serif; font-size: 21px; line-height: 1.25; font-weight: 500; color: #082b52; margin-top: 1.2em; }
+.story-editor blockquote { border-left: 2px solid #b58f48; padding-left: 1.25rem; font-family: var(--f-jost), var(--f-hanken), sans-serif; font-size: 24px; line-height: 1.35; color: #04142a; }
+.story-editor ul { list-style: disc; padding-left: 1.4rem; }
+.story-editor ol { list-style: decimal; padding-left: 1.4rem; }
+.story-editor li + li { margin-top: .4em; }
+.story-editor a { color: #0b3a6b; text-decoration: underline; text-decoration-color: #b58f48; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.story-editor hr { border: 0; border-top: 1px solid rgba(8, 43, 82, .2); margin: 1.5em 0; }
+.story-editor img { display: block; max-width: 100%; height: auto; }
+.story-editor img.ProseMirror-selectednode { outline: 3px solid #2356e5; }

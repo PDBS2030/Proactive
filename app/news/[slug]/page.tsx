@@ -8,10 +8,12 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ui } from "@/components/PageIntro";
 import { ShareStory } from "@/components/ShareStory";
-import { StoryBody, wordCount } from "@/components/StoryBody";
+import { StoryBody } from "@/components/StoryBody";
+import { StoryDoc } from "@/components/StoryDoc";
 import { getNews, type NewsItem } from "@/lib/db";
 import { FALLBACK_IMAGE, longDate, newsPath, newsSlug } from "@/lib/news";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { isRich, parseStory, storyWords } from "@/lib/story";
 
 export async function generateStaticParams() {
   return (await getNews()).map((n) => ({ slug: newsSlug(n) }));
@@ -78,7 +80,8 @@ export default async function NewsStory({ params }: { params: Promise<{ slug: st
   const older = at >= 0 && at < items.length - 1 ? items[at + 1] : undefined;
   const more = items.filter((n) => n.id !== item.id && n.id !== newer?.id && n.id !== older?.id).slice(0, 3);
   const external = /^https?:\/\//.test(item.href);
-  const words = wordCount(item.body);
+  const words = storyWords(item.body);
+  const doc = isRich(item.body) ? parseStory(item.body) : null;
   const minutes = Math.max(1, Math.round(words / 200));
   const url = `${SITE_URL}${newsPath(item)}`;
 
@@ -183,7 +186,7 @@ export default async function NewsStory({ params }: { params: Promise<{ slug: st
             <div className="min-[992px]:col-span-8 min-[992px]:col-start-5">
               {words > 0 ? (
                 <div className="max-w-[68ch]">
-                  <StoryBody body={item.body} />
+                  {doc ? <StoryDoc doc={doc} /> : <StoryBody body={item.body} />}
                 </div>
               ) : (
                 <div className="max-w-[68ch]">

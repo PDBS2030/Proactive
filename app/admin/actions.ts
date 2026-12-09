@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { credentialsOk, endSession, isAdmin, startSession } from "@/lib/admin-auth";
 import { FEATURE_TABS } from "@/lib/data";
 import { CATEGORY_TAB, getNews, getProjects, readDb, update, type NewsItem } from "@/lib/db";
+import { cleanStory, isRich } from "@/lib/story";
 import { PROJECTS, SECTORS, type Project, type Region, type ServiceType } from "@/lib/pages";
 import { youtubeId, type Video } from "@/lib/video";
 
@@ -26,6 +27,12 @@ const pick = <T extends string>(f: FormData, k: string, options: readonly T[]) =
 /** Like `text`, but keeps the paragraph breaks. */
 const longText = (f: FormData, k: string, max: number) =>
   String(f.get(k) ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
+
+/** The story from the editor, cleaned; a story typed as plain text (before the editor) is kept as it is. */
+function story(f: FormData) {
+  const raw = String(f.get("body") ?? "");
+  return isRich(raw) ? cleanStory(raw) : longText(f, "body", 8000);
+}
 
 /** An address sent by the browser after it uploaded a file straight to the media store; anything else is ignored. */
 function uploaded(f: FormData, field: string) {
@@ -184,7 +191,7 @@ export async function saveNews(form: FormData) {
     kind: ((k) => (k === "Event" || k === "Blog" ? k : "News"))(text(form, "kind")),
     author: text(form, "author", 80) || undefined,
     summary: text(form, "summary", 500),
-    body: longText(form, "body", 8000),
+    body: story(form),
     href: text(form, "href", 300),
     image: await picture(form, "image", text(form, "imagePath", 300)),
   };

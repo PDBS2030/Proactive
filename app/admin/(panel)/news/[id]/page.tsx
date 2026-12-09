@@ -1,4 +1,5 @@
 import { UploadField } from "../../../UploadField";
+import { RichEditor } from "../../../RichEditor";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { saveNews } from "../../../actions";
@@ -41,9 +42,9 @@ export default async function NewsForm({ params, searchParams }: { params: Promi
         <Field id="summary" name="Short summary (optional)" className="min-[700px]:col-span-2">
           <textarea id="summary" name="summary" rows={3} defaultValue={n?.summary} className={input} />
         </Field>
-        <Field id="body" name="Full story (optional)" className="min-[700px]:col-span-2">
-          <textarea id="body" name="body" rows={10} defaultValue={n?.body} className={input} />
-          <span className="mt-1 block text-[13px] text-[#082b52]/60">Shown on the story&apos;s own page. Leave a blank line between paragraphs. Start a paragraph with &quot;## &quot; for a subheading or &quot;&gt; &quot; for a quotation, or start every line with &quot;- &quot; for a list.</span>
+        <Field id="body" name="The story (optional)" className="min-[700px]:col-span-2">
+          <RichEditor name="body" initial={n?.body ?? ""} direct={direct} />
+          <span className="mt-1 block text-[13px] text-[#082b52]/60">Shown on the story&apos;s own page. Use the toolbar for headings, bold, links, lists and quotations, and Picture to place a photograph where the cursor is.</span>
         </Field>
         <Field id="href" name="Link (optional): send the card to another address instead of the story page" className="min-[700px]:col-span-2">
           <input id="href" name="href" placeholder="/ or https://…" defaultValue={n?.href} className={input} />
