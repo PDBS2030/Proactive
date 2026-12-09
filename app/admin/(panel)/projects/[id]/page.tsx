@@ -28,7 +28,7 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
         <input type="hidden" name="imagePath" value={p?.image ?? ""} />
         <input type="hidden" name="heroPath" value={p?.hero ?? ""} />
 
-        <Field id="title" name="Title" className="min-[700px]:col-span-2">
+        <Field id="title" name="Street name" className="min-[700px]:col-span-2">
           <input id="title" name="title" required defaultValue={p?.title} className={input} />
         </Field>
         <Field id="city" name="City">
