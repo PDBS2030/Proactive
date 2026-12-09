@@ -46,7 +46,9 @@ function clean(node: unknown, depth = 0): DocNode | null {
   if (n.type === "image") {
     const src = typeof n.attrs?.src === "string" ? n.attrs.src.trim() : "";
     if (!IMAGE_SRC.test(src)) return null;
-    out.attrs = { src, alt: str(n.attrs?.alt, 300), title: str(n.attrs?.title, 300) };
+    const width = ["25", "33", "50", "75", "100"].includes(String(n.attrs?.width)) ? String(n.attrs?.width) : "100";
+    const align = ["left", "center", "right"].includes(String(n.attrs?.align)) ? String(n.attrs?.align) : "center";
+    out.attrs = { src, alt: str(n.attrs?.alt, 300), title: str(n.attrs?.title, 300), width, align };
     return out;
   }
   if (n.type === "horizontalRule" || n.type === "hardBreak") return out;

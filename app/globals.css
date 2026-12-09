@@ -456,5 +456,12 @@ section[data-paused="true"] .hero-progress { animation-play-state: paused; }
 .story-editor li + li { margin-top: .4em; }
 .story-editor a { color: #0b3a6b; text-decoration: underline; text-decoration-color: #b58f48; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .story-editor hr { border: 0; border-top: 1px solid rgba(8, 43, 82, .2); margin: 1.5em 0; }
-.story-editor img { display: block; max-width: 100%; height: auto; }
+.story-editor img { display: block; max-width: 100%; height: auto; margin-left: auto; margin-right: auto; cursor: pointer; }
+.story-editor img[data-width="25"] { width: 25%; }
+.story-editor img[data-width="33"] { width: 33%; }
+.story-editor img[data-width="50"] { width: 50%; }
+.story-editor img[data-width="75"] { width: 75%; }
+.story-editor img[data-width="100"] { width: 100%; }
+.story-editor img[data-align="left"] { margin-left: 0; margin-right: auto; }
+.story-editor img[data-align="right"] { margin-left: auto; margin-right: 0; }
 .story-editor img.ProseMirror-selectednode { outline: 3px solid #2356e5; }

@@ -93,8 +93,15 @@ function block(n: DocNode, i: number, first: boolean): ReactNode {
     case "image": {
       const src = String(n.attrs?.src ?? "");
       const caption = String(n.attrs?.title ?? "");
+      const width = String(n.attrs?.width ?? "100");
+      const align = String(n.attrs?.align ?? "center");
+      const wide = width === "100";
       return (
-        <figure key={i} className="my-6 min-[992px]:-mr-24">
+        <figure
+          key={i}
+          style={{ ["--w" as string]: `${width}%` }}
+          className={`my-6 min-[640px]:w-[var(--w)] ${wide ? "min-[992px]:w-[calc(100%+6rem)]" : align === "left" ? "mr-auto" : align === "right" ? "ml-auto" : "mx-auto"}`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={String(n.attrs?.alt ?? "")} loading="lazy" decoding="async" className="h-auto w-full bg-[#e6ebf2]" />
           {caption && <figcaption className="mt-3 border-l-2 border-gold pl-3 font-mulish text-[14px] leading-[1.5] text-[#082b52]/70">{caption}</figcaption>}

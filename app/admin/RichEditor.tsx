@@ -7,6 +7,29 @@ import { upload } from "@vercel/blob/client";
 import { useEffect, useRef, useState } from "react";
 import { isRich, legacyToDoc, parseStory } from "@/lib/story";
 
+/** A picture that can be made smaller and moved left, centre or right: the width and the side are kept with it. */
+const Picture = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      width: { default: "100", parseHTML: (el) => el.getAttribute("data-width") ?? "100", renderHTML: (a) => ({ "data-width": a.width }) },
+      align: { default: "center", parseHTML: (el) => el.getAttribute("data-align") ?? "center", renderHTML: (a) => ({ "data-align": a.align }) },
+    };
+  },
+});
+
+const SIZES = [
+  ["25", "Small"],
+  ["50", "Medium"],
+  ["75", "Large"],
+  ["100", "Full width"],
+] as const;
+const SIDES = [
+  ["left", "Left"],
+  ["center", "Centre"],
+  ["right", "Right"],
+] as const;
+
 const tool =
   "inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center border border-transparent px-2.5 text-[13px] font-medium text-[#082b52] outline-none transition-colors duration-150 hover:bg-[#eef2f8] focus-visible:border-[#2356e5] disabled:cursor-not-allowed disabled:opacity-35";
 const on = "!bg-[#04142a] !text-white";
@@ -40,7 +63,8 @@ function Editing({ name, initial, direct }: { name: string; initial: string; dir
 
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: [StarterKit.configure({ heading: { levels: [2, 3] }, link: { openOnClick: false, autolink: true } }), Image.configure({ allowBase64: false })],
+    shouldRerenderOnTransaction: true,
+    extensions: [StarterKit.configure({ heading: { levels: [2, 3] }, link: { openOnClick: false, autolink: true } }), Picture.configure({ allowBase64: false })],
     content: start ?? "",
     editorProps: {
       attributes: { class: "story-editor min-h-[380px] px-5 py-4 outline-none", "aria-label": "The story" },
@@ -70,7 +94,7 @@ function Editing({ name, initial, direct }: { name: string; initial: string; dir
     try {
       const src = await send(f);
       const caption = window.prompt("A caption for the picture (optional). Say what it shows; it is also read aloud for people who cannot see it.", "") ?? "";
-      editor.chain().focus().setImage({ src, alt: caption.trim(), title: caption.trim() }).run();
+      editor.chain().focus().insertContent({ type: "image", attrs: { src, alt: caption.trim(), title: caption.trim(), width: "75", align: "center" } }).run();
     } catch (e) {
       setError(e instanceof Error ? e.message : "The picture did not upload.");
     } finally {
@@ -135,6 +159,37 @@ function Editing({ name, initial, direct }: { name: string; initial: string; dir
           </button>
           <button type="button" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} className={tool} title="Redo (Ctrl+Y)">
             Redo
+          </button>
+        </div>
+      )}
+      {editor?.isActive("image") && (
+        <div role="toolbar" aria-label="The picture" className="flex flex-wrap items-center gap-0.5 border-b border-[#2356e5]/30 bg-[#eef3ff] p-1.5">
+          <span className="px-2 text-[12px] font-semibold tracking-[.1em] text-[#082b52]/70 uppercase">Picture</span>
+          {SIZES.map(([w, label]) => (
+            <button key={w} type="button" onClick={() => editor.chain().focus().updateAttributes("image", { width: w }).run()} aria-pressed={editor.getAttributes("image").width === w} className={`${tool} ${editor.getAttributes("image").width === w ? on : ""}`}>
+              {label}
+            </button>
+          ))}
+          <span aria-hidden="true" className="mx-1 h-5 w-px bg-[#082b52]/15" />
+          {SIDES.map(([a, label]) => (
+            <button key={a} type="button" onClick={() => editor.chain().focus().updateAttributes("image", { align: a }).run()} aria-pressed={editor.getAttributes("image").align === a} className={`${tool} ${editor.getAttributes("image").align === a ? on : ""}`}>
+              {label}
+            </button>
+          ))}
+          <span aria-hidden="true" className="mx-1 h-5 w-px bg-[#082b52]/15" />
+          <button
+            type="button"
+            onClick={() => {
+              const now = String(editor.getAttributes("image").title ?? "");
+              const text = window.prompt("The caption for this picture", now);
+              if (text !== null) editor.chain().focus().updateAttributes("image", { title: text.trim(), alt: text.trim() }).run();
+            }}
+            className={tool}
+          >
+            Caption
+          </button>
+          <button type="button" onClick={() => editor.chain().focus().deleteSelection().run()} className={`${tool} !text-[#a33a3a]`}>
+            Remove
           </button>
         </div>
       )}
