@@ -8,6 +8,7 @@ import { mediaReady } from "@/lib/media";
 
 const SECTORS = ["Residential", "Loft & industrial conversions", "Landmark & brownstone", "Commercial"];
 const REGIONS = ["Maryland", "DC"];
+const SERVICES = ["Architecture & Design", "Design-Build", "Construction Management"];
 
 export default async function ProjectForm({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
   const { id } = await params;
@@ -41,6 +42,13 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
         <Field id="sector" name="Project type">
           <select id="sector" name="sector" defaultValue={p?.sector ?? SECTORS[0]} className={input}>
             {SECTORS.map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        </Field>
+        <Field id="service" name="Service">
+          <select id="service" name="service" defaultValue={p?.service ?? SERVICES[0]} className={input}>
+            {SERVICES.map((r) => (
               <option key={r}>{r}</option>
             ))}
           </select>
