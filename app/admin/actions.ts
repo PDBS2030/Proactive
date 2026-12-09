@@ -23,6 +23,10 @@ const pick = <T extends string>(f: FormData, k: string, options: readonly T[]) =
   return options.includes(v) ? v : options[0];
 };
 
+/** Like `text`, but keeps the paragraph breaks. */
+const longText = (f: FormData, k: string, max: number) =>
+  String(f.get(k) ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
+
 /** An address sent by the browser after it uploaded a file straight to the media store; anything else is ignored. */
 function uploaded(f: FormData, field: string) {
   const url = String(f.get(`${field}Url`) ?? "").trim();
@@ -177,8 +181,10 @@ export async function saveNews(form: FormData) {
     id: existing?.id ?? `n${Date.now()}`,
     title,
     date,
-    kind: text(form, "kind") === "Event" ? "Event" : "News",
+    kind: ((k) => (k === "Event" || k === "Blog" ? k : "News"))(text(form, "kind")),
+    author: text(form, "author", 80) || undefined,
     summary: text(form, "summary", 500),
+    body: longText(form, "body", 8000),
     href: text(form, "href", 300),
     image: await picture(form, "image", text(form, "imagePath", 300)),
   };

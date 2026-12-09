@@ -95,6 +95,13 @@ export function Insights({ items = INSIGHTS.items }: { items?: Card[] }) {
             );
           })}
         </div>
+
+        <Link
+          href="/news"
+          className="mt-10 inline-flex min-h-12 items-center justify-center border border-[#082b52] px-7 text-[.8125rem] font-medium tracking-[.08em] text-[#082b52] uppercase no-underline outline-none transition-colors duration-300 hover:bg-[#082b52] hover:text-white focus-visible:bg-[#082b52] focus-visible:text-white"
+        >
+          All news &amp; events
+        </Link>
       </div>
     </section>
   );

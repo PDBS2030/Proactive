@@ -16,7 +16,7 @@ export default async function NewsForm({ params, searchParams }: { params: Promi
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <Page title={isNew ? "Add news or an event" : "Edit news or event"} lead="The three newest by date show on the home page.">
+    <Page title={isNew ? "Add news or an event" : "Edit news or event"} lead="Every item has its own page under News & events. The three newest by date show on the home page.">
       {error && <Notice tone="bad">A title and a date are needed.</Notice>}
       <form action={saveNews} className="grid gap-5 border border-[#082b52]/15 bg-white p-6 min-[700px]:grid-cols-2 min-[700px]:p-8">
         <input type="hidden" name="id" value={n?.id ?? ""} />
@@ -29,7 +29,11 @@ export default async function NewsForm({ params, searchParams }: { params: Promi
           <select id="kind" name="kind" defaultValue={n?.kind ?? "News"} className={input}>
             <option>News</option>
             <option>Event</option>
+            <option>Blog</option>
           </select>
+        </Field>
+        <Field id="author" name="Author (optional, for a blog post)">
+          <input id="author" name="author" defaultValue={n?.author} className={input} />
         </Field>
         <Field id="date" name="Date (for an event, the day it takes place)">
           <input id="date" name="date" type="date" required defaultValue={n?.date ?? today} className={input} />
@@ -37,7 +41,11 @@ export default async function NewsForm({ params, searchParams }: { params: Promi
         <Field id="summary" name="Short summary (optional)" className="min-[700px]:col-span-2">
           <textarea id="summary" name="summary" rows={3} defaultValue={n?.summary} className={input} />
         </Field>
-        <Field id="href" name="Link (optional): where the card goes" className="min-[700px]:col-span-2">
+        <Field id="body" name="Full story (optional)" className="min-[700px]:col-span-2">
+          <textarea id="body" name="body" rows={10} defaultValue={n?.body} className={input} />
+          <span className="mt-1 block text-[13px] text-[#082b52]/60">Shown on the story&apos;s own page. Leave a blank line between paragraphs. Start a paragraph with &quot;## &quot; for a subheading or &quot;&gt; &quot; for a quotation, or start every line with &quot;- &quot; for a list.</span>
+        </Field>
+        <Field id="href" name="Link (optional): send the card to another address instead of the story page" className="min-[700px]:col-span-2">
           <input id="href" name="href" placeholder="/ or https://…" defaultValue={n?.href} className={input} />
         </Field>
         <Field id="image" name="Photograph" className="min-[700px]:col-span-2">

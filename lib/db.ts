@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { INSIGHTS, PROJECT_TABS } from "@/lib/data";
+import { newsPath } from "@/lib/news";
 import { PROJECTS, normalizeSector, projectSlug, type Project, type Sector } from "@/lib/pages";
 import type { Video } from "@/lib/video";
 
@@ -19,9 +20,13 @@ export type NewsItem = {
   title: string;
   /** yyyy-mm-dd */
   date: string;
-  kind: "News" | "Event";
+  kind: "News" | "Event" | "Blog";
+  /** a blog post may carry the name of its author */
+  author?: string;
   summary: string;
-  /** where the card goes; empty keeps it on the home page */
+  /** the full story, paragraphs separated by a blank line; empty shows only the summary */
+  body: string;
+  /** where the card goes instead of the story's own page; empty uses the story page */
   href: string;
   image: string;
 };
@@ -119,7 +124,7 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 const defaultNews = (): NewsItem[] =>
-  INSIGHTS.items.map((n, i) => ({ id: `n${i + 1}`, title: n.title, date: n.iso, kind: "News", summary: "", href: n.href, image: n.image }));
+  INSIGHTS.items.map((n, i) => ({ id: `n${i + 1}`, title: n.title, date: n.iso, kind: "News", summary: "", body: "", href: "", image: n.image }));
 
 export async function getNews(): Promise<NewsItem[]> {
   return [...((await readPublic()).news ?? defaultNews())].sort((a, b) => b.date.localeCompare(a.date));
@@ -136,7 +141,7 @@ export async function getLatestNews() {
       iso: n.date,
       kind: n.kind,
       title: n.title,
-      href: n.href || "/",
+      href: n.href || newsPath(n),
     }));
 }
 
