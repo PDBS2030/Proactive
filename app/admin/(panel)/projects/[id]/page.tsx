@@ -22,17 +22,17 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
 
   return (
     <Page title={isNew ? "Add a project" : "Edit project"} lead="Fill in the property, add its photographs, and tick “Featured property” at the foot if it should be the one featured for its category.">
-      {error && <Notice tone="bad">A title and a city are needed.</Notice>}
+      {error && <Notice tone="bad">A title, a street name and a city are needed.</Notice>}
       <form action={saveProject} className="grid gap-5 border border-[#082b52]/15 bg-white p-6 min-[700px]:grid-cols-2 min-[700px]:p-8">
         <input type="hidden" name="id" value={p?.id ?? ""} />
         <input type="hidden" name="imagePath" value={p?.image ?? ""} />
         <input type="hidden" name="heroPath" value={p?.hero ?? ""} />
 
-        <Field id="title" name="Title" className="min-[700px]:col-span-2">
+        <Field id="title" name="Title">
           <input id="title" name="title" required defaultValue={p?.title} className={input} />
         </Field>
-        <Field id="street" name="Street name (optional)" className="min-[700px]:col-span-2">
-          <input id="street" name="street" autoComplete="off" defaultValue={p?.street} className={input} />
+        <Field id="street" name="Street name">
+          <input id="street" name="street" required autoComplete="off" defaultValue={p?.street} className={input} />
         </Field>
         <Field id="city" name="City">
           <input id="city" name="city" required defaultValue={p?.city} className={input} />

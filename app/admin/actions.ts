@@ -89,12 +89,13 @@ export async function saveProject(form: FormData) {
   const existing = (await readDb()).projects?.find((p) => p.id === id) ?? PROJECTS.find((p) => p.id === id);
   const title = text(form, "title", 120);
   const city = text(form, "city", 80);
-  if (!title || !city) redirect(id ? `/admin/projects/${id}?error=1` : "/admin/projects/new?error=1");
+  const street = text(form, "street", 120);
+  if (!title || !street || !city) redirect(id ? `/admin/projects/${id}?error=1` : "/admin/projects/new?error=1");
   const project: Project = {
     id: existing?.id ?? `p${Date.now()}`,
     title,
     city,
-    street: text(form, "street", 120) || undefined,
+    street,
     region: pick(form, "region", REGIONS),
     sector: pick(form, "sector", SECTORS),
     service: pick(form, "service", SERVICES),
