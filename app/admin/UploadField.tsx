@@ -36,7 +36,7 @@ export function UploadField({ id, name, accept, direct, maxMb, required = false 
     try {
       const blob = await upload(`uploads/${safe}`, file, {
         access: "public",
-        handleUploadUrl: "/api/admin/upload",
+        handleUploadUrl: "/admin/api/upload",
         multipart: file.size > 20 * 1024 * 1024,
         onUploadProgress: (e) => setPercent(Math.round(e.percentage)),
       });

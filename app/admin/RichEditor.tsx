@@ -53,12 +53,12 @@ function Editing({ name, initial, direct }: { name: string; initial: string; dir
     if (f.size > 8 * 1024 * 1024) throw new Error("That picture is over 8 MB.");
     if (direct) {
       const safe = f.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").slice(-60);
-      const blob = await upload(`uploads/${safe}`, f, { access: "public", handleUploadUrl: "/api/admin/upload" });
+      const blob = await upload(`uploads/${safe}`, f, { access: "public", handleUploadUrl: "/admin/api/upload" });
       return blob.url;
     }
     const body = new FormData();
     body.set("file", f);
-    const res = await fetch("/api/admin/image", { method: "POST", body });
+    const res = await fetch("/admin/api/image", { method: "POST", body });
     if (!res.ok) throw new Error("The picture could not be saved.");
     return ((await res.json()) as { url: string }).url;
   }

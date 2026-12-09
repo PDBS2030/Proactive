@@ -4,7 +4,7 @@ import { isAdmin } from "@/lib/admin-auth";
 
 /**
  * Saves a picture added inside a story while the dashboard runs on the developer's machine, under public/uploads. On the
- * host the picture goes straight to the media store instead (see /api/admin/upload), so this does nothing there.
+ * host the picture goes straight to the media store instead (see /admin/api/upload), so this does nothing there.
  */
 export async function POST(request: Request) {
   if (!(await isAdmin())) return Response.json({ error: "not_allowed" }, { status: 401 });
