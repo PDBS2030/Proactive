@@ -301,7 +301,13 @@ export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
                             }}
                           />
                           <span aria-hidden="true" className="absolute top-0 left-0 block h-[3px] w-full bg-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
-                          <h2 className="relative text-[12px] leading-[1.35] font-semibold tracking-[.12em] text-[#082b52] uppercase transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">{p.title}</h2>
+                          {/* the name and the type of project, on one line: the name gives way first when the card is narrow */}
+                          <div className="relative flex items-baseline justify-between gap-2">
+                            <h2 title={p.title} className="min-w-0 truncate text-[11px] leading-[1.35] font-semibold tracking-[.08em] text-[#082b52] uppercase transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">{p.title}</h2>
+                            <span aria-hidden="true" className="flex-none text-[9px] leading-[1.35] font-medium tracking-[.08em] whitespace-nowrap text-[#082b52]/60 uppercase transition-colors duration-300 group-hover:text-white/75 group-focus-visible:text-white/75">
+                              {p.sector}
+                            </span>
+                          </div>
                           <p className="sr-only">
                             {p.city}, {p.region}. {p.sector}. {p.service}.
                           </p>
