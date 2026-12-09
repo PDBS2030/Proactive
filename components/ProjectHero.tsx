@@ -35,6 +35,7 @@ export function ProjectHero({ project: p }: { project: Project }) {
 
           <p className={`mt-8 ${ui.sub}`}>{p.title}</p>
           <p className="mt-3 text-[15px] leading-snug text-white/70">
+            {p.street ? `${p.street}, ` : ""}
             {projectPlace(p)}
           </p>
 

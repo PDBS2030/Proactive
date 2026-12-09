@@ -28,8 +28,11 @@ export default async function ProjectForm({ params, searchParams }: { params: Pr
         <input type="hidden" name="imagePath" value={p?.image ?? ""} />
         <input type="hidden" name="heroPath" value={p?.hero ?? ""} />
 
-        <Field id="title" name="Street name" className="min-[700px]:col-span-2">
+        <Field id="title" name="Title" className="min-[700px]:col-span-2">
           <input id="title" name="title" required defaultValue={p?.title} className={input} />
+        </Field>
+        <Field id="street" name="Street name (optional)" className="min-[700px]:col-span-2">
+          <input id="street" name="street" autoComplete="off" defaultValue={p?.street} className={input} />
         </Field>
         <Field id="city" name="City">
           <input id="city" name="city" required defaultValue={p?.city} className={input} />

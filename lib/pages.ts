@@ -122,6 +122,8 @@ export type Project = {
   title: string;
   city: string;
   region: Region;
+  /** the street the project is on, shown with its place on the project's own page; optional */
+  street?: string;
   sector: Sector;
   service: ServiceType;
   image: string;

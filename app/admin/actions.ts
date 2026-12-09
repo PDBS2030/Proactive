@@ -94,6 +94,7 @@ export async function saveProject(form: FormData) {
     id: existing?.id ?? `p${Date.now()}`,
     title,
     city,
+    street: text(form, "street", 120) || undefined,
     region: pick(form, "region", REGIONS),
     sector: pick(form, "sector", SECTORS),
     service: pick(form, "service", SERVICES),
