@@ -116,6 +116,14 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
   // "Explore Projects" stays put; the categories after it slide through a window, so five cards show at any time on wide screens
   const slides = Math.max(0, PROJECT_TABS.length - 1 - CATEGORY_WINDOW);
   const inWindow = (i: number) => i === 0 || (i - 1 >= start && i - 1 < start + CATEGORY_WINDOW);
+  // the strip also moves by itself every few seconds, and rests while the pointer or keyboard is on it or the visitor prefers less motion
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (slides < 1 || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setStart((s) => (s >= slides ? 0 : s + 1)), 4500);
+    return () => window.clearInterval(id);
+  }, [slides, paused]);
   const reveal = (i: number) => setStart((s) => (i === 0 ? s : Math.min(Math.max(s, i - CATEGORY_WINDOW), i - 1)));
 
   return (
@@ -124,6 +132,10 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
         <div
           role="tablist"
           aria-label="Project categories"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
+          onBlur={() => setPaused(false)}
           className="relative grid grid-cols-1 bg-[#04274c] min-[768px]:h-[12cqw] min-[768px]:grid-cols-5"
         >
           {PROJECT_TABS.map((t, i) => (
