@@ -106,7 +106,8 @@ export async function saveProject(form: FormData) {
     scope: text(form, "scope", 200),
   };
   await update((db) => {
-    const list = db.projects ?? [...PROJECTS];
+    // the sample projects in the code only fill the site until the first real project is saved; from then on the saved list is the whole list
+    const list = db.projects ?? [];
     const at = list.findIndex((p) => p.id === project.id);
     if (at >= 0) list[at] = project;
     else list.unshift(project);
