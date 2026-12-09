@@ -54,7 +54,7 @@ function Gallery({ folder }: { folder: string }) {
 }
 
 /** Explore Projects: each tab features a different property and swaps the gallery. */
-export function Projects({ featured }: { featured?: Record<string, string> }) {
+export function Projects({ featured }: { featured?: Record<string, { line: string; href: string }> }) {
   const router = useRouter();
   const [selected, setSelected] = useState(0);
   const [shown, setShown] = useState(0);
@@ -219,13 +219,13 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
             aria-live="polite"
             className="flex h-14 w-full items-center justify-center border border-[#8ea6c4] text-[15px] font-medium text-[#001f45] min-[768px]:h-[4.04cqw] min-[768px]:w-[41.99cqw]"
           >
-            {featured?.[tab.key] ?? tab.featured}
+            {featured?.[tab.key]?.line ?? tab.featured}
           </p>
           <Link
-            href="/projects"
+            href={featured?.[tab.key]?.href ?? "/projects"}
             className="flex items-center py-2 text-[.8125rem] font-medium tracking-[.08em] whitespace-nowrap text-[#001f45] uppercase underline decoration-transparent decoration-2 underline-offset-[6px] outline-none transition-[text-decoration-color] duration-250 hover:decoration-gold focus-visible:decoration-gold min-[768px]:ml-auto min-[768px]:h-[3.99cqw] min-[768px]:py-0 min-[768px]:underline-offset-[.5cqw]"
           >
-            View project gallery
+            View this project gallery
           </Link>
         </div>
 

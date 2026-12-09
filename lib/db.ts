@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { INSIGHTS, PROJECT_TABS } from "@/lib/data";
-import { PROJECTS, type Project, type Sector } from "@/lib/pages";
+import { PROJECTS, projectSlug, type Project, type Sector } from "@/lib/pages";
 import type { Video } from "@/lib/video";
 
 import { cacheLife, cacheTag } from "next/cache";
@@ -140,13 +140,14 @@ export async function getLatestNews() {
 }
 
 /** The line shown after "Featured:" on each tab: the chosen project, or the wording written in the code. */
-export async function getFeaturedLines(): Promise<Record<string, string>> {
+export async function getFeaturedLines(): Promise<Record<string, { line: string; href: string }>> {
   const db = await readPublic();
   const projects = db.projects ?? PROJECTS;
-  const lines: Record<string, string> = {};
+  const lines: Record<string, { line: string; href: string }> = {};
   for (const tab of PROJECT_TABS) {
     const chosen = projects.find((p) => p.id === db.featured[tab.key]);
-    lines[tab.key] = chosen ? `${chosen.title} – ${chosen.city}` : tab.featured;
+    // the line links to the chosen project's own page; with none chosen it goes to all the projects
+    lines[tab.key] = chosen ? { line: `${chosen.title} – ${chosen.city}`, href: `/projects/${projectSlug(chosen)}` } : { line: tab.featured, href: "/projects" };
   }
   return lines;
 }
