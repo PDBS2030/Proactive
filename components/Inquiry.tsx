@@ -197,7 +197,7 @@ export function InquiryForm({
           {state === "sending" ? "Sending…" : "Submit"}
         </button>
         <p id={`${idPrefix}-note`} role="status" className="text-[14px] leading-snug text-[#082b52]/75">
-          {state === "sent" && "Thank you. Your inquiry has been sent to our team, and we will reply within one business day."}
+          {state === "sent" && "Thank you. A member of our team will contact you within one business day."}
           {state === "error" && (
             <>
               We could not send your inquiry just now. Please try again, or email us at{" "}

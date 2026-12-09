@@ -129,7 +129,7 @@ export function StartProject() {
                 <span aria-hidden="true" className="block h-0.5 w-12 bg-gold" />
                 <p className={`mt-5 ${ui.title}`}>Thank you</p>
                 <p className="mt-4 font-mulish text-[17px] leading-[1.65] text-[#082b52]/90">
-                  Your project details have been sent to our team, and we will reply within one business day.
+                  A member of our team will contact you within one business day.
                 </p>
                 <button
                   type="button"
