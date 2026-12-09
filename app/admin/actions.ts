@@ -5,7 +5,7 @@ import path from "node:path";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { credentialsOk, endSession, isAdmin, startSession } from "@/lib/admin-auth";
-import { PROJECT_TABS } from "@/lib/data";
+import { FEATURE_TABS } from "@/lib/data";
 import { CATEGORY_TAB, getNews, getProjects, readDb, update, type NewsItem } from "@/lib/db";
 import { PROJECTS, type Project, type Region, type Sector, type ServiceType } from "@/lib/pages";
 import { youtubeId, type Video } from "@/lib/video";
@@ -149,7 +149,7 @@ export async function toggleFeatured(id: string) {
 export async function saveFeatured(form: FormData) {
   await guard();
   await update((db) => {
-    for (const tab of PROJECT_TABS) {
+    for (const tab of FEATURE_TABS) {
       const id = text(form, tab.key, 40);
       if (id) db.featured[tab.key] = id;
       else delete db.featured[tab.key];

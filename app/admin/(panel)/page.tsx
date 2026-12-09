@@ -6,7 +6,7 @@ import { HomePreview } from "../HomePreview";
 import { Greeting, TodayLabel } from "../LocalTime";
 import { Icons } from "../icons";
 import { grid, Panel } from "../ui";
-import { PROJECT_TABS } from "@/lib/data";
+import { FEATURE_TABS } from "@/lib/data";
 import { getNews, getProjects, onHost, readDb } from "@/lib/db";
 
 const count = <T,>(items: T[], key: (i: T) => string, order: string[]) => order.map((label) => ({ label, value: items.filter((i) => key(i) === label).length }));
@@ -20,7 +20,7 @@ export default async function Overview() {
   const projects = await getProjects();
   const news = await getNews();
   const unread = db.messages.filter((m) => !m.handled);
-  const featuredSet = PROJECT_TABS.filter((t) => db.featured[t.key]).length;
+  const featuredSet = FEATURE_TABS.filter((t) => db.featured[t.key]).length;
   const upcoming = news.filter((n) => n.kind === "Event" && n.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
   // the last few years, months and days, for the little bar charts
@@ -47,11 +47,11 @@ export default async function Overview() {
     {
       href: "/admin/featured",
       n: featuredSet,
-      label: `Featured tabs of ${PROJECT_TABS.length}`,
-      note: featuredSet === PROJECT_TABS.length ? "All set" : "The rest use standard wording",
+      label: `Featured tabs of ${FEATURE_TABS.length}`,
+      note: featuredSet === FEATURE_TABS.length ? "All set" : "The rest use standard wording",
       chart: (
         <div className="flex h-12 items-end gap-1.5" aria-hidden="true">
-          {PROJECT_TABS.map((t) => (
+          {FEATURE_TABS.map((t) => (
             <span key={t.key} className={`h-full w-full ${db.featured[t.key] ? "bg-gold" : "bg-[#082b52]/15"}`} />
           ))}
         </div>

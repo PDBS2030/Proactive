@@ -219,7 +219,7 @@ export function Projects({ featured }: { featured?: Record<string, string> }) {
             aria-live="polite"
             className="flex h-14 w-full items-center justify-center border border-[#8ea6c4] text-[15px] font-medium text-[#001f45] min-[768px]:h-[4.04cqw] min-[768px]:w-[41.99cqw]"
           >
-            {tab.soon ? tab.featured : (featured?.[tab.key] ?? tab.featured)}
+            {featured?.[tab.key] ?? tab.featured}
           </p>
           <Link
             href="/projects"

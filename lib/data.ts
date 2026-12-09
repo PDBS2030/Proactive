@@ -39,17 +39,20 @@ export const OFFERINGS = {
   ],
 };
 
-/** `key` names the tab; its photos are in /assets/gallery/<folder, or the key>. `soon` marks a tab whose own projects and photos are not in yet. */
-export type ProjectTab = { key: string; label: string; featured: string; folder?: string; soon?: boolean };
+/** `key` names the tab; its photos are in /assets/gallery/<folder, or the key>. */
+export type ProjectTab = { key: string; label: string; featured: string; folder?: string };
 
 export const PROJECT_TABS: ProjectTab[] = [
   { key: "explore", label: "Explore Projects", featured: "450 W 17th Street – New York" },
   { key: "residential", label: "Residential", featured: "Faith Lane, Ardsley – New York" },
   { key: "commercial", label: "Commercial/Office", featured: "IKEN Academy - NYC" },
-  { key: "loft", label: "Healthcare", featured: "Projects coming soon", soon: true },
-  { key: "landmark", label: "Religious", featured: "Projects coming soon", soon: true },
-  { key: "education", label: "Education", featured: "Projects coming soon", folder: "commercial", soon: true },
+  { key: "healthcare", label: "Healthcare", featured: "Projects coming soon", folder: "loft" },
+  { key: "religious", label: "Religious", featured: "Projects coming soon", folder: "landmark" },
+  { key: "hospitality", label: "Hospitality/Retail", featured: "Projects coming soon", folder: "commercial" },
 ];
+
+/** The five categories that each have one featured property in the admin ("Explore Projects" is only where the gallery starts). */
+export const FEATURE_TABS = PROJECT_TABS.filter((t) => t.key !== "explore").sort((a, b) => a.label.localeCompare(b.label));
 
 /** Slide layout of every gallery: a large photo, then pairs, as on the reference site. */
 export const GALLERY_LAYOUT: Array<{ kind: "big" | "pair"; count: number }> = [

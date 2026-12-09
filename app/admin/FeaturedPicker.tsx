@@ -22,7 +22,7 @@ export function FeaturedPicker({ tabs, projects, initial }: { tabs: Tab[]; proje
             <li key={tab.key} className="overflow-hidden border border-[#082b52]/12 bg-white/85 shadow-[0_22px_38px_-30px_rgba(4,20,42,.6)] backdrop-blur">
               <div className="flex items-center justify-between bg-[#04142a] px-4 py-2.5 text-white">
                 <span className="text-[13px] font-medium">{tab.label}</span>
-                <span className="text-[11px] tracking-[.18em] text-gold">{tab.category ? "CATEGORY" : "GALLERY START"}</span>
+                <span className="text-[11px] tracking-[.18em] text-gold">CATEGORY</span>
               </div>
               <div className="relative aspect-[16/9] bg-[#dfe6f1]">
                 {p ? (
