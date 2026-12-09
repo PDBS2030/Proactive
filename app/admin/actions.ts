@@ -97,12 +97,11 @@ export async function saveProject(form: FormData) {
     city,
     region: pick(form, "region", REGIONS),
     sector: pick(form, "sector", SECTORS),
-    // the form no longer asks for these; a project keeps what it has, and a new one starts with these
-    service: form.get("service") ? pick(form, "service", SERVICES) : (existing?.service ?? "Design-Build"),
+    service: pick(form, "service", SERVICES),
     image: (await picture(form, "image", text(form, "imagePath", 300))) || existing?.image || "/assets/gallery/residential/1.jpg",
     hero: (await picture(form, "hero", text(form, "heroPath", 300))) || undefined,
-    year: form.get("year") ? Math.min(2100, Math.max(1900, Number(text(form, "year", 4)) || new Date().getFullYear())) : (existing?.year ?? new Date().getFullYear()),
-    size: form.get("size") !== null ? text(form, "size", 60) : (existing?.size ?? ""),
+    year: Math.min(2100, Math.max(1900, Number(text(form, "year", 4)) || new Date().getFullYear())),
+    size: text(form, "size", 60),
     scope: text(form, "scope", 200),
   };
   await update((db) => {
