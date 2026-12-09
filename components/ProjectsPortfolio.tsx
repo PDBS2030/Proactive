@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { SERVICE_LINE, SERVICE_SLUGS, projectPlace, projectSlug, type Project, type Region } from "@/lib/pages";
+import { SERVICE_LINE, projectPlace, projectSlug, type Project, type Region } from "@/lib/pages";
 import { cn } from "@/lib/cn";
 import { HERO_H1 } from "@/lib/heroType";
 import { ui } from "@/components/PageIntro";
@@ -27,7 +27,6 @@ const REGIONS: Region[] = ["Maryland", "DC"];
 const slugify = (v: string) => v.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 type Group = { heading?: string; options: string[] };
-type Sort = "Date" | "Featured" | "Name";
 
 /** Every control on the bar: the same outline, height and capital letters */
 const control =
@@ -89,16 +88,6 @@ function MultiFilter({
   );
 }
 
-/** The grid is round-robin through the sectors for "Featured", so no one kind of project runs on for a whole row */
-function featured(list: Project[]) {
-  const by = new Map<string, Project[]>();
-  for (const p of list) by.set(p.sector, [...(by.get(p.sector) ?? []), p]);
-  const queues = [...by.values()];
-  const out: Project[] = [];
-  for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (q[i]) out.push(q[i]);
-  return out;
-}
-
 /**
  * The portfolio, laid out like the reference builder's project index: a centered title, a bar of filters that
  * stays under the header, the number of results, a grid of portrait cards with the name over the foot of each
@@ -107,16 +96,13 @@ function featured(list: Project[]) {
 export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
   const [types, setTypes] = useState<string[]>([]);
   const [places, setPlaces] = useState<string[]>([]);
-  const [expertise, setExpertise] = useState<string[]>([]);
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<Sort>("Date");
   const [count, setCount] = useState(PAGE);
-  const [open, setOpen] = useState<"type" | "place" | "exp" | null>(null);
+  const [open, setOpen] = useState<"type" | "place" | null>(null);
   const [mobile, setMobile] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
   const typeOptions = useMemo(() => [...new Set(projects.map((p) => p.sector))].sort(), [projects]);
-  const expOptions = useMemo(() => [...new Set(projects.map((p) => p.service))].sort(), [projects]);
   const placeGroups = useMemo<Group[]>(
     () =>
       REGIONS.map((r) => ({
@@ -126,13 +112,11 @@ export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
     [projects],
   );
 
-  // Open with the filters named in the address, e.g. /projects?service=design-build, and keep it in step
+  // Open with the filters named in the address, e.g. /projects?sector=residential, and keep it in step
   const ready = useRef(false);
   useEffect(() => {
     const t = window.setTimeout(() => {
       const q = new URLSearchParams(window.location.search);
-      const svc = SERVICE_SLUGS[q.get("service") ?? ""];
-      if (svc) setExpertise([svc]);
       const sec = typeOptions.find((x) => slugify(x) === q.get("sector"));
       if (sec) setTypes([sec]);
       const reg = REGIONS.find((x) => slugify(x) === q.get("region"));
@@ -147,13 +131,11 @@ export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
       return;
     }
     const q = new URLSearchParams();
-    const svcKey = Object.keys(SERVICE_SLUGS).find((k) => SERVICE_SLUGS[k] === expertise[0]);
-    if (expertise.length === 1 && svcKey) q.set("service", svcKey);
     if (types.length === 1) q.set("sector", slugify(types[0]));
     if (query.trim()) q.set("q", query.trim());
     const qs = q.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [types, places, expertise, query]);
+  }, [types, places, query]);
 
   // The bar sits just under the fixed header, whatever the header's height is at this width
   useEffect(() => {
@@ -187,28 +169,25 @@ export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
       (p) =>
         (!types.length || types.includes(p.sector)) &&
         (!places.length || places.includes(p.city)) &&
-        (!expertise.length || expertise.includes(p.service)) &&
         (!q || `${p.title} ${p.city} ${p.region} ${p.sector} ${p.service} ${p.scope}`.toLowerCase().includes(q)),
     );
-    if (sort === "Name") return [...list].sort((a, b) => a.title.localeCompare(b.title));
-    if (sort === "Date") return [...list].sort((a, b) => b.year - a.year);
-    return featured(list);
-  }, [projects, types, places, expertise, query, sort]);
+    // newest first
+    return [...list].sort((a, b) => b.year - a.year);
+  }, [projects, types, places, query]);
 
   // Any change to the filters starts the list again from the first page
   const reset = <T,>(set: (v: T) => void) => (v: T) => {
     set(v);
     setCount(PAGE);
   };
-  const filtered = types.length > 0 || places.length > 0 || expertise.length > 0 || query !== "";
+  const filtered = types.length > 0 || places.length > 0 || query !== "";
   const clear = () => {
     setTypes([]);
     setPlaces([]);
-    setExpertise([]);
     setQuery("");
     setCount(PAGE);
   };
-  const toggle = (k: "type" | "place" | "exp") => setOpen((o) => (o === k ? null : k));
+  const toggle = (k: "type" | "place") => setOpen((o) => (o === k ? null : k));
   const visible = shown.slice(0, count);
   const columns = useColumns();
   const [active, setActive] = useState<[number, number] | null>(null);
@@ -245,23 +224,8 @@ export function ProjectsPortfolio({ projects }: { projects: Project[] }) {
             onSubmit={(e) => e.preventDefault()}
             className={cn("grid gap-3 pb-3 min-[768px]:flex min-[768px]:items-baseline min-[768px]:gap-3 min-[768px]:py-4", mobile ? "grid" : "hidden min-[768px]:flex")}
           >
-            <div className="w-full md:max-w-[206px]">
-              <label htmlFor="f-sort" className="sr-only">
-                Sort by
-              </label>
-              <div className="relative">
-                <select id="f-sort" value={sort} onChange={(e) => reset(setSort)(e.target.value as Sort)} className={cn(control, "cursor-pointer appearance-none pr-9")}>
-                  <option>Date</option>
-                  <option>Featured</option>
-                  <option>Name</option>
-                </select>
-                {chevron}
-              </div>
-            </div>
-            <span aria-hidden="true" className="hidden w-12 shrink-0 min-[1100px]:block" />
             <MultiFilter name="Project Type" groups={[{ options: typeOptions }]} value={types} onChange={reset(setTypes)} open={open === "type"} onToggle={() => toggle("type")} />
             <MultiFilter name="Location" groups={placeGroups} value={places} onChange={reset(setPlaces)} open={open === "place"} onToggle={() => toggle("place")} />
-            <MultiFilter name="Expertise" groups={[{ options: expOptions }]} value={expertise} onChange={reset(setExpertise)} open={open === "exp"} onToggle={() => toggle("exp")} />
             <div className="relative w-full min-[768px]:ml-auto min-[768px]:max-w-[206px]">
               <label htmlFor="f-search" className="sr-only">
                 Search projects
