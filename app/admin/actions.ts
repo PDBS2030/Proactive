@@ -262,6 +262,17 @@ export async function setHandled(form: FormData) {
   redirect("/admin/messages");
 }
 
+/** Opening a message marks it read; it stays on the page and the counts refresh. */
+export async function markRead(id: string) {
+  await guard();
+  const key = String(id).slice(0, 40);
+  await update((db) => {
+    const m = db.messages.find((x) => x.id === key);
+    if (m) m.handled = true;
+  });
+  revalidatePath("/admin", "layout");
+}
+
 export async function deleteMessage(form: FormData) {
   await guard();
   const id = text(form, "id", 40);

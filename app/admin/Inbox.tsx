@@ -1,26 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { deleteMessage, setHandled } from "./actions";
+import { useEffect, useRef, useState } from "react";
+import { deleteMessage, markRead, setHandled } from "./actions";
 import { Icons } from "./icons";
 
 type Msg = { id: string; at: string; first: string; last: string; email: string; phone: string; topic: string; message: string; handled: boolean };
 
 const when = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(iso));
 
-/** A two-pane inbox: the list on the left, the open message on the right. New messages carry a gold dot. */
+/** A two-pane inbox: the list on the left, the open message on the right. Unread messages carry a gold dot. */
 export function Inbox({ messages }: { messages: Msg[] }) {
   const [openId, setOpenId] = useState(messages[0]?.id ?? "");
   const [filter, setFilter] = useState<"all" | "new">("all");
   const list = messages.filter((m) => filter === "all" || !m.handled);
   const open = messages.find((m) => m.id === openId) ?? list[0];
 
+  // a message counts as read once it has been opened; "Mark as unread" can put it back, and is not undone by this
+  const shown = useRef("");
+  const openUnread = open && !open.handled ? open.id : "";
+  useEffect(() => {
+    if (!openUnread || shown.current === openUnread) return;
+    shown.current = openUnread;
+    void markRead(openUnread);
+  }, [openUnread]);
+
   if (messages.length === 0) {
     return (
       <div className="grid place-items-center border border-dashed border-[#082b52]/25 bg-white/70 px-6 py-20 text-center backdrop-blur">
         <span className="grid size-14 place-items-center bg-[#04142a] text-gold">{Icons.messages}</span>
         <p className="mt-5 font-jost text-[24px] text-[#04142a]">The inbox is empty</p>
-        <p className="mt-2 max-w-[44ch] text-[15px] leading-[1.6] text-[#082b52]/70">When someone sends the form on the Contact page, their message appears here, and you can mark it handled once you have replied.</p>
+        <p className="mt-2 max-w-[44ch] text-[15px] leading-[1.6] text-[#082b52]/70">When someone sends the form on the Contact page, their message appears here, and you can mark it read once you have replied.</p>
       </div>
     );
   }
@@ -37,7 +46,7 @@ export function Inbox({ messages }: { messages: Msg[] }) {
               onClick={() => setFilter(f)}
               className={`cursor-pointer px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${filter === f ? "bg-[#04142a] text-white" : "text-[#082b52] hover:bg-[#eef2f8]"}`}
             >
-              {f === "all" ? `All (${messages.length})` : `New (${messages.filter((m) => !m.handled).length})`}
+              {f === "all" ? `All (${messages.length})` : `Unread (${messages.filter((m) => !m.handled).length})`}
             </button>
           ))}
         </div>
@@ -64,7 +73,7 @@ export function Inbox({ messages }: { messages: Msg[] }) {
               </button>
             </li>
           ))}
-          {list.length === 0 && <li className="p-6 text-[15px] text-[#082b52]/70">No new messages.</li>}
+          {list.length === 0 && <li className="p-6 text-[15px] text-[#082b52]/70">No unread messages.</li>}
         </ul>
       </div>
 
@@ -105,7 +114,7 @@ export function Inbox({ messages }: { messages: Msg[] }) {
                 <input type="hidden" name="handled" value={open.handled ? "0" : "1"} />
                 <button type="submit" className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-[#082b52]/30 bg-white/70 px-6 text-[.8125rem] font-medium tracking-[.08em] text-[#082b52] uppercase hover:border-[#04142a] hover:bg-[#04142a] hover:text-white">
                   {Icons.check}
-                  {open.handled ? "Mark as new" : "Mark as handled"}
+                  {open.handled ? "Mark as unread" : "Mark as read"}
                 </button>
               </form>
               <form action={deleteMessage}>
