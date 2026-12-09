@@ -33,7 +33,7 @@ export function InquiryLink({ service, className, children }: { service: string;
   );
 }
 
-/** There is no server yet, so sending opens the visitor's email app with the details filled in. */
+/** Sends the inquiry to the office inbox through /api/contact and says plainly whether it went. */
 export function InquiryForm({
   idPrefix = "iq",
   initialService,
@@ -49,7 +49,7 @@ export function InquiryForm({
   onSent?: () => void;
 }) {
   const [service, setService] = useState(initialService && SERVICES.includes(initialService) ? initialService : SERVICES[0]);
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -62,30 +62,51 @@ export function InquiryForm({
     return () => window.removeEventListener(INQUIRY_EVENT, on);
   }, [listen]);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    if (state === "sending") return;
+    const formEl = e.currentTarget;
+    const f = new FormData(formEl);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const body = [
-      `Name: ${get("name")}`,
-      `Email: ${get("email")}`,
-      `Phone: ${get("phone") || "not given"}`,
+    const details = [
       `Service: ${service}`,
       `Project type: ${get("type")}`,
       `Location: ${get("location") || "not given"}`,
       `Budget: ${get("budget")}`,
       `Start: ${get("when")}`,
       `Plans or drawings exist: ${get("plans")}`,
-      "",
-      get("message"),
     ].join("\n");
-    window.location.href = `mailto:${FOOTER.email}?subject=${encodeURIComponent(`${service} inquiry from ${get("name")}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    onSent?.();
+    setState("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: get("name"),
+          email: get("email"),
+          phone: get("phone"),
+          topic: `${service} inquiry`,
+          details,
+          message: get("message"),
+          company: get("company"),
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      formEl.reset();
+      setState("sent");
+      onSent?.();
+    } catch {
+      setState("error");
+    }
   };
 
   return (
     <form ref={form} onSubmit={onSubmit} className="grid gap-5 min-[640px]:grid-cols-2" aria-describedby={`${idPrefix}-note`}>
+      {/* a field only a script would fill in */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor={`${idPrefix}-company`}>Company</label>
+        <input id={`${idPrefix}-company`} name="company" tabIndex={-1} autoComplete="off" />
+      </div>
       <div>
         <label htmlFor={`${idPrefix}-name`} className={label}>
           Your name
@@ -170,12 +191,22 @@ export function InquiryForm({
       <div className="flex flex-wrap items-center gap-4 min-[640px]:col-span-2">
         <button
           type="submit"
-          className="btn-sweep inline-flex min-h-12 cursor-pointer items-center justify-center border border-[#082b52] bg-[#082b52] bg-[linear-gradient(#fff,#fff)] px-8 text-[.8125rem] font-medium tracking-[.08em] text-white uppercase outline-none hover:text-[#082b52] focus-visible:text-[#082b52]"
+          disabled={state === "sending"}
+          className="btn-sweep inline-flex min-h-12 cursor-pointer items-center justify-center border border-[#082b52] bg-[#082b52] bg-[linear-gradient(#fff,#fff)] px-8 text-[.8125rem] font-medium tracking-[.08em] text-white uppercase outline-none hover:text-[#082b52] focus-visible:text-[#082b52] disabled:cursor-wait disabled:opacity-70"
         >
-          Submit
+          {state === "sending" ? "Sending…" : "Submit"}
         </button>
         <p id={`${idPrefix}-note`} role="status" className="text-[14px] leading-snug text-[#082b52]/75">
-          {sent ? "Your email app should now open with the details filled in. Press send there to finish." : ""}
+          {state === "sent" && "Thank you. Your inquiry has been sent to our team, and we will reply within one business day."}
+          {state === "error" && (
+            <>
+              We could not send your inquiry just now. Please try again, or email us at{" "}
+              <a href={`mailto:${FOOTER.email}`} className="underline underline-offset-4">
+                {FOOTER.email}
+              </a>
+              .
+            </>
+          )}
         </p>
       </div>
     </form>

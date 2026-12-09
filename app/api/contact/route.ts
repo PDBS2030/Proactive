@@ -28,14 +28,19 @@ export async function POST(request: Request) {
   // a hidden field that people never see; anything that fills it in is a script, so it is quietly dropped
   if (clean(data.company, 200)) return Response.json({ ok: true });
 
-  const first = oneLine(clean(data.first, 80));
-  const last = oneLine(clean(data.last, 80));
+  // the inquiry forms send one full name and a block of project details; the contact page sends first and last
+  const fullName = oneLine(clean(data.name, 160));
+  const [nameFirst = "", ...nameRest] = fullName.split(" ");
+  const first = oneLine(clean(data.first, 80)) || nameFirst;
+  const last = oneLine(clean(data.last, 80)) || nameRest.join(" ");
+  const details = clean(data.details, 2000);
   const email = oneLine(clean(data.email, 200));
   const phone = oneLine(clean(data.phone, 60));
   const topic = oneLine(clean(data.topic, 120)) || "General enquiry";
-  const message = clean(data.message, 5000);
+  const note = clean(data.message, 5000);
+  const message = details ? `${details}\n\n${note}` : note;
 
-  if (!first || !last || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!first || (!last && !fullName) || !note || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: "invalid" }, { status: 400 });
   }
 
