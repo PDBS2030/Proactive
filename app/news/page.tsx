@@ -97,7 +97,6 @@ async function NewsContent() {
                 at PDBS
               </h1>
               <span aria-hidden="true" className="mt-7 block h-0.5 w-14 bg-gold" />
-              <p className={`mt-8 max-w-[50ch] ${ui.lead} text-white/85`}>Finished projects, the people joining us, and the events we host and attend across Maryland and Washington, D.C.</p>
             </div>
             <dl className="grid grid-cols-3 gap-px self-end border border-white/15 bg-white/15 min-[992px]:col-span-5 min-[992px]:max-w-[520px] min-[992px]:justify-self-end">
               {stats.map((s) => (
@@ -190,8 +189,7 @@ async function NewsContent() {
 
         <section aria-labelledby="all-title" className="px-4 pt-16 pb-16 min-[768px]:px-[124px] min-[768px]:pt-[96px] min-[768px]:pb-[110px]">
           <div className="mx-auto w-full max-w-[1680px]">
-            <p className={ui.eyebrow}>The archive</p>
-            <h2 id="all-title" className={`${ui.title} mt-3 mb-10 text-[#082b52]`}>
+            <h2 id="all-title" className="sr-only">
               All stories
             </h2>
             <NewsHub items={cards} spotlightId={spotlight?.id ?? ""} />
