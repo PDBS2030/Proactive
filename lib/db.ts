@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { INSIGHTS, PROJECT_TABS } from "@/lib/data";
+import { PROJECT_TABS } from "@/lib/data";
 import { newsPath } from "@/lib/news";
+import { POSTS } from "@/lib/posts";
 import { PROJECTS, normalizeSector, projectSlug, type Project, type Sector } from "@/lib/pages";
 import type { Video } from "@/lib/video";
 
@@ -48,6 +49,8 @@ type Db = {
   /** for each tab of the home page's project gallery, the id of the project featured there */
   featured: Record<string, string>;
   news: NewsItem[] | null;
+  /** the ids of the built-in posts that were deleted in the dashboard, so they stay deleted */
+  newsHidden?: string[];
   messages: Message[];
   videos: Video[];
 };
@@ -123,11 +126,21 @@ export async function getProjects(): Promise<Project[]> {
   return ((await readPublic()).projects ?? PROJECTS).map((p) => ({ ...p, sector: normalizeSector(p.sector) }));
 }
 
-const defaultNews = (): NewsItem[] =>
-  INSIGHTS.items.map((n, i) => ({ id: `n${i + 1}`, title: n.title, date: n.iso, kind: "News", summary: "", body: "", href: "", image: n.image }));
+/** The three sample stories the site first shipped with (about AI for small business); they are never shown. */
+const SAMPLE_STORY_IDS = new Set(["n1", "n2", "n3"]);
+export const isSampleStory = (id: string) => SAMPLE_STORY_IDS.has(id);
+export const isStarterPost = (id: string) => POSTS.some((p) => p.id === id);
 
+/**
+ * Every story: the ones saved in the dashboard, and the built-in posts that have not been saved over or deleted. A
+ * built-in post that is edited and saved is then simply a saved story with the same id.
+ */
 export async function getNews(): Promise<NewsItem[]> {
-  return [...((await readPublic()).news ?? defaultNews())].sort((a, b) => b.date.localeCompare(a.date));
+  const db = await readPublic();
+  const saved = (db.news ?? []).filter((n) => !isSampleStory(n.id));
+  const hidden = new Set(db.newsHidden ?? []);
+  const starters = POSTS.filter((p) => !hidden.has(p.id) && !saved.some((n) => n.id === p.id));
+  return [...saved, ...starters].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** The three newest, as the home page's cards want them. */

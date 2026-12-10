@@ -6,7 +6,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { credentialsOk, endSession, isAdmin, startSession } from "@/lib/admin-auth";
 import { FEATURE_TABS } from "@/lib/data";
-import { CATEGORY_TAB, getNews, getProjects, readDb, update, type NewsItem } from "@/lib/db";
+import { CATEGORY_TAB, getNews, getProjects, isSampleStory, isStarterPost, readDb, update, type NewsItem } from "@/lib/db";
 import { cleanStory, isRich } from "@/lib/story";
 import { PROJECTS, SECTORS, type Project, type Region, type ServiceType } from "@/lib/pages";
 import { youtubeId, type Video } from "@/lib/video";
@@ -197,7 +197,7 @@ export async function saveNews(form: FormData) {
   };
   const fallback = await getNews();
   await update((db) => {
-    const list = db.news ?? fallback;
+    const list = (db.news ?? fallback).filter((n) => !isSampleStory(n.id));
     const at = list.findIndex((n) => n.id === item.id);
     if (at >= 0) list[at] = item;
     else list.push(item);
@@ -212,7 +212,9 @@ export async function deleteNews(form: FormData) {
   const id = text(form, "id", 40);
   const fallback = await getNews();
   await update((db) => {
-    db.news = (db.news ?? fallback).filter((n) => n.id !== id);
+    db.news = (db.news ?? fallback).filter((n) => n.id !== id && !isSampleStory(n.id));
+    // a built-in post that is deleted must not come back
+    if (isStarterPost(id)) db.newsHidden = [...new Set([...(db.newsHidden ?? []), id])];
   });
   refresh();
   redirect("/admin/news?deleted=1");

@@ -78,29 +78,6 @@ export const PROCESS = {
 export const INSIGHTS = {
   eyebrow: "PDBS news & events",
   heading: "What’s Happening at PDBS",
-  items: [
-    {
-      image: "/assets/insights/ai-local-visibility-cover.webp",
-      date: "October 14, 2026",
-      iso: "2026-10-14",
-      title: "ChatGPT recommended just 1.2% of local business locations. Is yours one of them?",
-      href: "/insights/chatgpt-recommended-just-1-2-percent-of-local-business-locations",
-    },
-    {
-      image: "/assets/insights/small-business-ai-cover.webp",
-      date: "October 8, 2026",
-      iso: "2026-10-08",
-      title: "Where AI pays off for small businesses, and where it doesn't yet",
-      href: "/insights/where-ai-pays-off-for-small-businesses",
-    },
-    {
-      image: "/assets/insights/agent-gates-cover.webp",
-      date: "October 8, 2026",
-      iso: "2026-10-08",
-      title: "From pilot to production: the evaluation and governance gates every AI agent needs",
-      href: "/insights/from-pilot-to-production-the-gates-every-ai-agent-needs",
-    },
-  ],
 };
 
 export const FAQS = {

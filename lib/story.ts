@@ -16,7 +16,7 @@ export type DocNode = {
 
 export const isRich = (body: string) => body.trimStart().startsWith("{");
 
-const IMAGE_SRC = /^(https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/|\/uploads\/)[^\s"'<>]+$/;
+const IMAGE_SRC = /^(https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/|\/uploads\/|\/assets\/)[^\s"'<>]+$/;
 const safeHref = (h: unknown) => (typeof h === "string" && /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(h.trim()) ? h.trim().slice(0, 500) : "");
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 

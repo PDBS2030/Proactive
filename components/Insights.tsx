@@ -26,7 +26,7 @@ function Chevron() {
 /** News & events: three cards whose white panel wipes away on hover (values from the reference). */
 type Card = { image: string; date: string; iso: string; title: string; href: string; kind?: string };
 
-export function Insights({ items = INSIGHTS.items }: { items?: Card[] }) {
+export function Insights({ items }: { items: Card[] }) {
   return (
     <section
       aria-labelledby="insights-title"
