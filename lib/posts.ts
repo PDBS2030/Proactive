@@ -22,7 +22,7 @@ In January, Washington broke ground on The Geneva, a 604,000-square-foot office 
 
 Reuse used to be what you did when the building was famous or the budget was small. It has become an ordinary answer to two problems that sit on the same street: offices that are half empty, and a shortage of places to live.
 
-{{img /assets/contact-hero.jpg | 100 | center | Glass-walled offices are the usual starting point for a conversion, though not every floor plate works as housing.}}
+{{img /news/reuse-2.jpg | 100 | center | An empty, glass-partitioned office floor. This is the usual starting point for a conversion, though not every floor plate works as housing.}}
 
 ## Why the numbers started to work
 
@@ -38,7 +38,7 @@ The usual line is that the greenest building is the one already standing. There 
 
 Two cautions. The study is fifteen years old. And a renovation that guts most of a building can wipe out the advantage, because the savings come from keeping the structure and the envelope.
 
-{{img /assets/gallery/loft/3.jpg | 75 | center | A former industrial building given a second life as homes.}}
+{{img /news/reuse-3.jpg | 75 | center | A red brick building under renovation. Old masonry is usually worth keeping.}}
 
 ## What makes a conversion hard
 
@@ -54,7 +54,7 @@ Every conversion runs into the same few problems.
 
 What these have in common is that the answers are hidden. You often cannot confirm slab thickness, riser locations or the condition of the structure until someone opens things up. That is why the investigation before design matters more than the design itself.
 
-{{img /assets/gallery/landmark/1.jpg | 75 | center | Exposed brick and tall windows are what a good old building hands you for free.}}
+{{img /news/reuse-4.jpg | 100 | center | Exposed brick is what a good old building hands you for free.}}
 
 ## The same thinking, at house scale
 
@@ -75,7 +75,7 @@ Traditional design-build asks teams to bid a price against a design that is only
 
 It has spread quickly in public work. Missouri passed a law in 2025 that brings progressive design-build to public owners across the state. Alabama widened design-build authority for counties and cities that year, and Tennessee let its transportation department use progressive design-build in emergencies. The Design-Build Institute of America, which has an interest in saying so, reports that 48 states now allow design-build in some form.
 
-{{img /assets/process-design.jpg | 100 | center | Designer and builder reading the same drawings is the whole idea.}}
+{{img /news/pdb-2.jpg | 100 | center | Designer and builder reading the same drawings is the whole idea.}}
 
 ## How it works
 
@@ -92,7 +92,7 @@ It has spread quickly in public work. Missouri passed a law in 2025 that brings 
 - Projects where time matters, because early packages such as site work or steel can start while the rest of the design is finished.
 - It fits less well on simple, well-defined buildings, where a competitive bid on finished drawings may be perfectly good.
 
-{{img /assets/offerings-design-build-framing.jpg | 75 | center | Framing under way. Early packages can start while the rest of the design is still being finished.}}
+{{img /news/pdb-3.jpg | 100 | center | Framing under way. Early packages can start while the rest of the design is still being finished.}}
 
 ## What the research says, and what it does not
 
@@ -117,7 +117,7 @@ The producer price index for inputs to new nonresidential construction rose 13.3
 
 The detail matters more than the headline. Steel mill products are up 32.9 percent over the year. Aluminum mill shapes are up 23.3 percent, and copper and brass shapes 23.9 percent. Diesel fuel more than doubled, up 115.2 percent, and truck freight is up 24.6 percent, which shows up as fuel surcharges on thousands of deliveries. Precast concrete, which has steel inside it, rose 9.9 percent. AGC ties the metals increases to tariffs of up to 50 percent imposed in 2025, and the fuel and freight increases to turmoil in the Middle East.
 
-{{img /assets/service-video-poster.jpg | 100 | center | Framing on a housing site. Lumber moves on its own cycle, but steel, fuel and freight are where the pressure is right now.}}
+{{img /news/prices-2.jpg | 100 | center | Crews on a steel frame. Steel, fuel and freight are where the price pressure is right now.}}
 
 Prices are only half of it. Lead times for structural steel, the beams and shapes that make a building frame, have grown. So has the wait for mineral wool insulation. A late delivery costs money in its own right, because everything behind it waits.
 
@@ -133,7 +133,7 @@ A bid written today assumes a cost for materials that someone will buy in three,
 
 **Find out which materials the design leans on.** If an equal alternative exists, decide on it during design, not after the bid comes in high. A swap is cheap on paper and expensive on site.
 
-{{img /assets/hero/hero-3-poster.jpg | 75 | center | A mixed-use building going up. Structure is the part of the job that is bought first and re-priced least often.}}
+{{img /news/prices-3.jpg | 100 | center | Trucks and containers at a port. Freight and fuel costs show up as surcharges on thousands of deliveries.}}
 
 **Read the escalation language.** Some contracts adjust the price for named materials against a published index. Some do not. Either can be fair. What matters is that you agree on it before the market moves, not afterward.
 
@@ -153,8 +153,6 @@ A constructability review is a builder reading the architect's drawings the way 
 
 The common advice is to do it at several points, concept, schematic and detailed design, and before anything goes out for pricing. The reason is cost. A change on a sketch is a conversation. The same change on finished drawings is a revision, and on site it is rework.
 
-{{img /assets/gallery/landmark/8.jpg | 100 | center | A stair hall in an older building. Details like this are settled on paper, long before anyone picks up a tool.}}
-
 ## At schematic design: the big moves
 
 - **Structure.** Do the spans and load paths fit the layout, or will a column land in the middle of a room?
@@ -169,7 +167,7 @@ The common advice is to do it at several points, concept, schematic and detailed
 - **Materials.** What are the lead times, and can local trades install what is drawn?
 - **Early packages.** Which items should be bought before the rest of the design is finished?
 
-{{img /assets/gallery/residential/3.jpg | 75 | center | Where a wood-clad volume meets a glazed wall is exactly the kind of junction a review follows with a finger.}}
+{{img /news/review-2.jpg | 75 | center | Fitting windows from scaffolding. Where the window meets the wall is where a review follows the water.}}
 
 ## At construction documents: the details
 
@@ -184,7 +182,7 @@ On projects with a 3D model, coordination teams overlay the architectural, struc
 
 Some habits make this work better. Audit the models for basic errors before you run clash detection. Filter and rank the results, because automated checks can produce thousands of items and most are trivial. Keep one shared log in which every clash is tracked to a decision.
 
-{{img /assets/projects/hillside-residence.jpg | 75 | center | A hillside house. Steep sites turn access and sequencing into design questions.}}
+{{img /news/review-3.jpg | 75 | center | A site engineer checking drawings on a tablet. Coordination is settled on paper, long before anyone picks up a tool.}}
 
 ## Does it reduce questions on site?
 
@@ -204,7 +202,7 @@ The contractor is paid the actual cost of the work plus a fee. The total is capp
 
 The part that surprises people is what happens when the project comes in under the cap. Nothing, unless the contract says so. Savings are not shared automatically. The agreement has to spell out who keeps what.
 
-{{img /assets/gallery/commercial/2.jpg | 100 | center | A finished learning space with built-in storage. Every cabinet in it was a line in somebody's price.}}
+{{img /news/gmp-2.jpg | 100 | center | A floor plan and the contract that prices it. The guaranteed maximum price is only as good as the drawings behind it.}}
 
 ## What is inside the number
 
@@ -227,7 +225,7 @@ Too early and the contractor pads the price to cover what the drawings do not ye
 5. **Audit rights.** Can the owner inspect the books, and for how long after the job?
 6. **Volatile materials.** Is there any price adjustment for them? See the note on steel and freight elsewhere on this blog.
 
-{{img /assets/gallery/commercial/1.jpg | 75 | center | Built-in storage, ready for use. Allowances for items like these are where owners most often feel a GMP move.}}
+{{img /news/gmp-3.jpg | 100 | center | Engineers going through the plans line by line, the way you should go through a GMP.}}
 
 ## Against a lump sum
 
@@ -247,7 +245,7 @@ The critical path is the longest chain of tasks that depend on one another. Ever
 
 A simple building makes the idea clear. Foundations, then structure, then roof, then the building is closed in, then rough-in for the trades, then drywall, then finishes. If the structural steel takes eight weeks longer to arrive than planned, every task behind it waits, and the whole job moves by eight weeks. A delay in landscaping, which has plenty of float, moves nothing.
 
-{{img /assets/offerings-design-build-framing.jpg | 100 | center | Frame up, and the trades behind it can start. The order of the trades is the schedule.}}
+{{img /news/schedule-1.jpg | 100 | center | A planning board. The next few weeks are worked out on the wall, with the people who will do the work.}}
 
 Float is also a contract question. Whose is it? Some agreements say it belongs to the project, which means whoever needs it first can use it. Settle that before the job starts, because it decides who pays when a non-critical task becomes critical.
 
@@ -274,7 +272,7 @@ Each one gets a name and a date. A look-ahead that lists problems without owners
 
 Each week the team counts the tasks it planned and the tasks it finished. The ratio is the percent plan complete, or PPC. A low number is not an accusation. It is a prompt to ask why, and the reasons, tracked over weeks, show where the system is leaking: late information, poor coordination between trades, or promises made without checking readiness.
 
-{{img /assets/gallery/commercial/8.jpg | 75 | center | A room near the end of fit-out. The last weeks are where an unchecked constraint costs the most.}}
+{{img /news/schedule-3.jpg | 75 | center | Cranes over a building site at dusk. Every lift on a site like this is a line in somebody's schedule.}}
 
 ## Two tools, two questions
 
@@ -293,10 +291,10 @@ The practical way to hold both: the critical path method gives the sequence and 
 
 /** Newest first; three on what is changing in the trade, three on how the work is done. */
 export const POSTS: NewsItem[] = [
-  write("s3", "2026-12-08", "Steel is up 33 percent. How to protect a budget you have not spent yet", "Construction input costs rose 13.3 percent in a year and steel lead times are stretching. What that means for an owner planning a project now.", "/assets/service-video-poster.jpg", prices),
-  write("s1", "2026-12-01", "Old offices, new homes: what adaptive reuse is really about", "Washington has started work on its largest office-to-residential conversion. Why reuse is gaining ground, and where it gets hard.", "/assets/offerings-development.jpg", reuse),
-  write("s2", "2026-11-24", "Progressive design-build: choosing your builder before the price exists", "More public owners can now hire a design-build team on qualifications and settle the price later. How it works, and when it fits.", "/assets/cta-meeting.jpg", progressive),
-  write("s4", "2026-11-17", "What a constructability review actually checks", "A good one happens several times before you bid. What a builder looks for at schematic design, design development and construction documents.", "/assets/gallery/landmark/8.jpg", constructability),
-  write("s5", "2026-11-10", "How a guaranteed maximum price really works", "A GMP is a cap, not a quote. What goes inside it, who keeps the savings, and the clauses that decide whether it protects you.", "/assets/gallery/commercial/2.jpg", gmp),
-  write("s6", "2026-11-03", "Reading a construction schedule: critical path, float and the look-ahead", "The master schedule says what should happen. The look-ahead says what will. How the two work together on a real job.", "/assets/hero/hero-1-poster.jpg", schedule),
+  write("s3", "2026-12-08", "Steel is up 33 percent. How to protect a budget you have not spent yet", "Construction input costs rose 13.3 percent in a year and steel lead times are stretching. What that means for an owner planning a project now.", "/news/prices-1.jpg", prices),
+  write("s1", "2026-12-01", "Old offices, new homes: what adaptive reuse is really about", "Washington has started work on its largest office-to-residential conversion. Why reuse is gaining ground, and where it gets hard.", "/news/reuse-1.jpg", reuse),
+  write("s2", "2026-11-24", "Progressive design-build: choosing your builder before the price exists", "More public owners can now hire a design-build team on qualifications and settle the price later. How it works, and when it fits.", "/news/pdb-1.jpg", progressive),
+  write("s4", "2026-11-17", "What a constructability review actually checks", "A good one happens several times before you bid. What a builder looks for at schematic design, design development and construction documents.", "/news/review-1.jpg", constructability),
+  write("s5", "2026-11-10", "How a guaranteed maximum price really works", "A GMP is a cap, not a quote. What goes inside it, who keeps the savings, and the clauses that decide whether it protects you.", "/news/gmp-1.jpg", gmp),
+  write("s6", "2026-11-03", "Reading a construction schedule: critical path, float and the look-ahead", "The master schedule says what should happen. The look-ahead says what will. How the two work together on a real job.", "/news/schedule-2.jpg", schedule),
 ];
