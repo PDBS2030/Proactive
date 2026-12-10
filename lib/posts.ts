@@ -4,7 +4,7 @@ import type { NewsItem } from "@/lib/db";
 /**
  * The first six posts of the blog, three on what is changing in the trade and three on how the work is done. They are kept
  * here so the site has real stories from the start; once one is opened and saved in the dashboard, the saved copy is the
- * one the site shows. The facts and figures are from the sources listed at the foot of each post.
+ * one the site shows.
  */
 const write = (id: string, date: string, title: string, summary: string, image: string, body: string): NewsItem => ({
   id,
@@ -68,12 +68,6 @@ None of this is only for towers. A brownstone, a rowhouse or an old warehouse ra
 4. Who will open the walls before the price is set?
 
 A conversion is a bet on the part of the building you cannot see yet. Spend the early money finding out what is behind the wall.
-
-## Sources
-
-- [Mayor Bowser breaks ground on The Geneva](https://mayor.dc.gov/release/mayor-bowser-breaks-ground-geneva-dc%E2%80%99s-largest-ever-office-residential-conversion), Executive Office of the Mayor, January 22, 2026
-- [About the federal historic tax incentive](https://www.nps.gov/subjects/taxincentives/about.htm), National Park Service
-- [The Greenest Building: Quantifying the Environmental Value of Building Reuse](https://www.achp.gov/sites/default/files/2024-01/The_Greenest_Building.pdf), Preservation Green Lab, 2011
 `;
 
 const progressive = `
@@ -116,12 +110,6 @@ You give up the comfort of one competitive price on day one. In exchange you get
 - What happens if we decide not to go ahead at the price stage?
 
 A team that answers those quickly and in writing is usually one worth hiring.
-
-## Sources
-
-- [New Missouri law expands design-build and brings PDB to public owners statewide](https://dbia.org/blog/new-missouri-law-expands-design-build-and-brings-pdb-to-public-owners-statewide/), DBIA
-- [Design-build makes key state and local legislative gains through the first half of 2025](https://dbia.org/blog/design-build-makes-key-state-and-local-legislative-gains-through-first-half-of-2025/), DBIA
-- [New research shows design-build continues to deliver projects most efficiently](https://dbia.org/new-research-shows-design-build-continues-to-deliver-project-most-efficiently/), DBIA, on the 2018 CII/Pankow study
 `;
 
 const prices = `
@@ -156,10 +144,6 @@ A bid written today assumes a cost for materials that someone will buy in three,
 ## What not to do
 
 Do not wait for prices to come down. Nobody knows when they will, and the schedule keeps costing money while you wait. Do not accept a number that has no assumptions attached. And do not treat a contractor who raises these questions early as a problem. That is the one doing the job.
-
-## Sources
-
-- [Construction input costs rise 13.3% from October 2025 to October 2026](https://www.agc.org/news/2026/11/13/construction-input-costs-rise-133-october-2025-october-2026-price-increases-spread-fuel-metals-other), Associated General Contractors of America, November 13, 2026
 `;
 
 const constructability = `
@@ -209,12 +193,6 @@ Probably, though good evidence is thin. A 2006 student study at Penn State looke
 ## What a good review hands back
 
 Not a binder. A short list, where every item has a name, a decision and a date. If a review produces a long report that nobody can act on, it has not done its job.
-
-## Sources
-
-- [Constructability review: a quick guide with checklist](https://www.projectmanager.com/blog/constructability-review), ProjectManager
-- [How to use BIM clash detection to streamline construction projects](https://matterport.com/learn/bim-technology/clash-detection), Matterport
-- [Plan-check analysis, senior thesis](https://engr.psu.edu/ae/Thesis/portfolios/2006/kle155/12%20-25%20Analysis%201.pdf), Penn State Architectural Engineering, 2006
 `;
 
 const gmp = `
@@ -258,12 +236,6 @@ With a fixed lump sum, the contractor keeps any savings and carries the risk of 
 ## A simple test
 
 Ask the contractor to walk you through the GMP line by line. If nobody can tell you what is in the contingency, what each allowance covers, and which drawings the price is based on, the number is not finished yet.
-
-## Sources
-
-- [GMP contracts in construction: a guide](https://www.procore.com/library/gmp-contracts-construction), Procore
-- [Navigating guaranteed maximum price (GMP) contracts](https://www.autodesk.com/blogs/construction/guaranteed-maximum-price-gmp-contracts-construction/), Autodesk Construction Cloud
-- [A guide to guaranteed maximum price (GMP) contracts](https://www.sage.com/en-us/blog/gmp-contract-construction/), Sage
 `;
 
 const schedule = `
@@ -317,12 +289,6 @@ The practical way to hold both: the critical path method gives the sequence and 
 3. Are inspections and owner decisions in the schedule as tasks with due dates?
 4. Is there a weekly look-ahead, with a short list of constraints that each have an owner?
 5. When the schedule is updated, is the change explained, not just recalculated?
-
-## Sources
-
-- [The Last Planner System: from pull planning to weekly work planning](https://www.leanconstruction.org/last-planner-system/), Lean Construction Institute
-- [Last Planner System](https://www.procore.com/library/last-planner-system), Procore
-- [Construction look-ahead schedule guide](https://projul.com/blog/construction-look-ahead-schedule-guide/), Projul
 `;
 
 /** Newest first; three on what is changing in the trade, three on how the work is done. */
