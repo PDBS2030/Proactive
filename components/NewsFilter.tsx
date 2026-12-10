@@ -23,7 +23,7 @@ export const useNewsFilter = () => useContext(Ctx);
 export function NewsStats({ stats }: { stats: { kind: Kind; label: string; n: number }[] }) {
   const { filter, setFilter } = useNewsFilter();
   return (
-    <div role="group" aria-label="Show only" className="grid grid-cols-3 gap-px border border-white/15 bg-white/15 min-[992px]:max-w-[540px]">
+    <div role="group" aria-label="Show only" className="grid w-full grid-cols-3 gap-px border border-white/15 bg-white/15 min-[640px]:max-w-[340px]">
       {stats.map((s) => {
         const on = filter === s.kind;
         return (
@@ -37,13 +37,13 @@ export function NewsStats({ stats }: { stats: { kind: Kind; label: string; n: nu
               if (!on) document.getElementById("stories")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
             }}
             className={cn(
-              "group relative cursor-pointer px-5 py-5 text-left outline-none transition-colors duration-300 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0b7fe0] disabled:cursor-default min-[768px]:px-6 min-[768px]:py-6",
+              "group relative cursor-pointer px-4 py-3.5 text-left outline-none transition-colors duration-300 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0b7fe0] disabled:cursor-default",
               on ? "bg-[#0e2a52]" : "bg-[#04142a]/80 backdrop-blur hover:bg-[#0a2145] disabled:hover:bg-[#04142a]/80",
             )}
           >
             <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-0.5 origin-left bg-gold transition-transform duration-500", on ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
-            <span className="block font-jost text-[clamp(30px,3vw,44px)] leading-none font-normal text-white tabular-nums">{s.n}</span>
-            <span className="mt-3 block text-[11px] leading-4 font-semibold tracking-[.16em] text-gold uppercase">{s.label}</span>
+            <span className="block font-jost text-[26px] leading-none font-normal text-white tabular-nums">{s.n}</span>
+            <span className="mt-2 block text-[10px] leading-4 font-semibold tracking-[.14em] text-gold uppercase">{s.label}</span>
           </button>
         );
       })}

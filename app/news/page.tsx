@@ -90,14 +90,14 @@ async function NewsContent() {
           <span aria-hidden="true" className="pointer-events-none absolute -top-40 -right-24 -z-10 size-[640px] rounded-full bg-[#2356e5]/25 blur-[130px]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-52 -left-40 -z-10 size-[520px] rounded-full bg-[#b58f48]/15 blur-[130px]" />
           <div className="mx-auto grid w-full max-w-[1680px] items-end gap-12 min-[992px]:grid-cols-12 min-[992px]:gap-x-16">
-            <div className="min-[992px]:col-span-12">
+            <div className="min-[992px]:col-span-12 min-[1400px]:col-span-8">
               <p className={ui.eyebrow}>PDBS News &amp; Events</p>
               <h1 id="news-title" className={`${HERO_H1} mt-5 min-[690px]:whitespace-nowrap`}>
                 What&rsquo;s happening at PDBS
               </h1>
               <span aria-hidden="true" className="mt-7 block h-0.5 w-14 bg-gold" />
             </div>
-            <div className="min-[992px]:col-span-12">
+            <div className="flex min-[992px]:col-span-12 min-[640px]:justify-end min-[1400px]:col-span-4">
               <NewsStats stats={stats} />
             </div>
           </div>
