@@ -33,13 +33,26 @@ export function Insights({ items = INSIGHTS.items }: { items?: Card[] }) {
       className="offerings-vars relative z-4 bg-white px-4 py-16 font-sans text-[#00142c] min-[768px]:px-[124px] min-[768px]:py-[110px]"
     >
       <div className="mx-auto w-full max-w-[1680px]">
-        <p className="text-xs leading-4 font-semibold tracking-[.15em] text-gold uppercase">{INSIGHTS.eyebrow}</p>
-        <h2
-          id="insights-title"
-          className="mt-3 font-jost text-(length:--h2) leading-(--h2-lh) font-normal tracking-normal uppercase [text-wrap:initial] text-[#00142c]"
-        >
-          {INSIGHTS.heading}
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <div>
+            <p className="text-xs leading-4 font-semibold tracking-[.15em] text-gold uppercase">{INSIGHTS.eyebrow}</p>
+            <h2
+              id="insights-title"
+              className="mt-3 font-jost text-(length:--h2) leading-(--h2-lh) font-normal tracking-normal uppercase [text-wrap:initial] text-[#00142c]"
+            >
+              {INSIGHTS.heading}
+            </h2>
+          </div>
+          <Link
+            href="/news"
+            className="group inline-flex min-h-12 items-center justify-center gap-3 border border-[#082b52] px-7 text-[.8125rem] font-medium tracking-[.08em] text-[#082b52] uppercase no-underline outline-none transition-colors duration-300 hover:bg-[#082b52] hover:text-white focus-visible:bg-[#082b52] focus-visible:text-white"
+          >
+            View all
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">
+              <path d="M1 5h14M11 1l4 4-4 4" />
+            </svg>
+          </Link>
+        </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-[2fr_1fr_1fr] min-[1024px]:gap-8">
           {items.map((item, i) => {
@@ -95,13 +108,6 @@ export function Insights({ items = INSIGHTS.items }: { items?: Card[] }) {
             );
           })}
         </div>
-
-        <Link
-          href="/news"
-          className="mt-10 inline-flex min-h-12 items-center justify-center border border-[#082b52] px-7 text-[.8125rem] font-medium tracking-[.08em] text-[#082b52] uppercase no-underline outline-none transition-colors duration-300 hover:bg-[#082b52] hover:text-white focus-visible:bg-[#082b52] focus-visible:text-white"
-        >
-          All news &amp; events
-        </Link>
       </div>
     </section>
   );
