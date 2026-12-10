@@ -7,6 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { AboutCta } from "@/components/AboutCta";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { NewsFilterProvider, NewsStats } from "@/components/NewsFilter";
 import { NewsHub, type NewsCard } from "@/components/NewsHub";
 import { ui } from "@/components/PageIntro";
 import { HERO_H1 } from "@/lib/heroType";
@@ -76,36 +77,29 @@ async function NewsContent() {
     .slice(0, 3);
   const count = (k: NewsCard["kind"]) => cards.filter((c) => c.kind === k).length;
   const stats = [
-    { n: count("News"), label: "News" },
-    { n: count("Event"), label: "Events" },
-    { n: count("Blog"), label: "Blog posts" },
+    { kind: "News" as const, n: count("News"), label: "News" },
+    { kind: "Event" as const, n: count("Event"), label: "Events" },
+    { kind: "Blog" as const, n: count("Blog"), label: "Blog posts" },
   ];
 
   return (
-    <>
+    <NewsFilterProvider>
         <section aria-labelledby="news-title" className="relative isolate overflow-hidden bg-[#04142a] px-4 pt-[132px] pb-[170px] text-white min-[768px]:px-[124px] min-[768px]:pt-[150px] min-[768px]:pb-[210px]">
           {/* a fine drawing grid, faint, that fades towards the foot; a cold light from the upper right */}
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
           <span aria-hidden="true" className="pointer-events-none absolute -top-40 -right-24 -z-10 size-[640px] rounded-full bg-[#2356e5]/25 blur-[130px]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-52 -left-40 -z-10 size-[520px] rounded-full bg-[#b58f48]/15 blur-[130px]" />
           <div className="mx-auto grid w-full max-w-[1680px] items-end gap-12 min-[992px]:grid-cols-12 min-[992px]:gap-x-16">
-            <div className="min-[992px]:col-span-7">
+            <div className="min-[992px]:col-span-12">
               <p className={ui.eyebrow}>PDBS News &amp; Events</p>
-              <h1 id="news-title" className={`${HERO_H1} mt-5`}>
-                What&rsquo;s happening
-                <br />
-                at PDBS
+              <h1 id="news-title" className={`${HERO_H1} mt-5 min-[690px]:whitespace-nowrap`}>
+                What&rsquo;s happening at PDBS
               </h1>
               <span aria-hidden="true" className="mt-7 block h-0.5 w-14 bg-gold" />
             </div>
-            <dl className="grid grid-cols-3 gap-px self-end border border-white/15 bg-white/15 min-[992px]:col-span-5 min-[992px]:max-w-[520px] min-[992px]:justify-self-end">
-              {stats.map((s) => (
-                <div key={s.label} className="bg-[#04142a]/80 px-5 py-5 backdrop-blur min-[768px]:px-6 min-[768px]:py-6">
-                  <dd className="font-jost text-[clamp(30px,3vw,44px)] leading-none font-normal text-white tabular-nums">{s.n}</dd>
-                  <dt className="mt-3 text-[11px] leading-4 font-semibold tracking-[.16em] text-gold uppercase">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
+            <div className="min-[992px]:col-span-12">
+              <NewsStats stats={stats} />
+            </div>
           </div>
         </section>
 
@@ -115,30 +109,26 @@ async function NewsContent() {
               <Link
                 href={spotlight.href}
                 {...(spotlight.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group relative block min-h-[460px] overflow-hidden bg-[#04142a] text-white no-underline shadow-[0_50px_90px_-50px_rgba(2,10,22,.8)] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b7fe0] min-[992px]:min-h-[560px]"
+                className="group relative grid no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b7fe0] min-[992px]:grid-cols-12 min-[992px]:items-center"
               >
-                <Image src={spotlight.image} alt="" fill priority sizes="(max-width: 1680px) 100vw, 1680px" quality={85} className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.035] motion-reduce:transition-none" />
-                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(2,10,22,.94)_0%,rgba(4,20,42,.72)_38%,rgba(4,20,42,.15)_72%,rgba(4,20,42,.35)_100%)]" />
-                <span className="absolute top-0 left-0 bg-gold px-4 py-2.5 text-[11px] leading-none font-semibold tracking-[.18em] text-[#04142a] uppercase">Latest</span>
-                <div className="absolute inset-x-0 bottom-0 grid gap-6 p-6 min-[768px]:p-10 min-[992px]:grid-cols-12 min-[992px]:items-end min-[992px]:p-14">
-                  <div className="min-[992px]:col-span-8">
-                    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-4">
-                      <span className="font-semibold tracking-[.16em] text-gold uppercase">{spotlight.kind}</span>
-                      <span aria-hidden="true" className="h-3 w-px bg-white/30" />
-                      <time dateTime={spotlight.iso} className="text-white/80">
-                        {spotlight.date}
-                      </time>
-                      {spotlight.author && (
-                        <>
-                          <span aria-hidden="true" className="h-3 w-px bg-white/30" />
-                          <span className="text-white/80">By {spotlight.author}</span>
-                        </>
-                      )}
-                    </p>
-                    <h2 className="mt-5 font-jost text-[clamp(26px,3.4vw,52px)] leading-[1.08] font-normal tracking-normal uppercase [text-wrap:balance]">{spotlight.title}</h2>
-                    {spotlight.summary && <p className="mt-5 max-w-[56ch] font-mulish text-[clamp(16px,1.25vw,19px)] leading-[1.6] text-white/80">{spotlight.summary}</p>}
-                  </div>
-                  <span className="inline-flex items-center gap-3 text-[.8125rem] font-medium tracking-[.08em] text-gold uppercase min-[992px]:col-span-4 min-[992px]:justify-self-end">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#082b52] shadow-[0_50px_90px_-50px_rgba(2,10,22,.85)] min-[992px]:col-span-7 min-[992px]:col-start-1 min-[992px]:row-start-1 min-[992px]:aspect-auto min-[992px]:h-[560px]">
+                  <Image src={spotlight.image} alt="" fill priority sizes="(max-width: 992px) 100vw, 60vw" quality={85} className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)]" />
+                </div>
+                <div className="relative z-10 mx-4 -mt-12 bg-white p-7 shadow-[0_40px_70px_-40px_rgba(2,10,22,.55)] min-[768px]:mx-10 min-[768px]:p-10 min-[992px]:col-span-6 min-[992px]:col-start-7 min-[992px]:row-start-1 min-[992px]:mx-0 min-[992px]:mt-0 min-[992px]:p-12">
+                  <span aria-hidden="true" className="absolute top-0 left-0 h-1 w-24 bg-gold" />
+                  <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-4">
+                    <span className="font-semibold tracking-[.16em] text-gold uppercase">Latest</span>
+                    <span aria-hidden="true" className="h-3 w-px bg-[#082b52]/25" />
+                    <span className="font-semibold tracking-[.16em] text-[#082b52] uppercase">{spotlight.kind}</span>
+                    <time dateTime={spotlight.iso} className="text-[#4a6690]">
+                      {spotlight.date}
+                    </time>
+                  </p>
+                  <h2 className="mt-5 font-jost text-[clamp(24px,2.6vw,40px)] leading-[1.12] font-normal tracking-normal text-[#04142a] uppercase [text-wrap:balance]">{spotlight.title}</h2>
+                  {spotlight.summary && <p className="mt-5 max-w-[52ch] font-mulish text-[17px] leading-[1.65] text-[#082b52]/85">{spotlight.summary}</p>}
+                  {spotlight.author && <p className="mt-4 text-[13px] text-[#4a6690]">By {spotlight.author}</p>}
+                  <span className="mt-8 inline-flex items-center gap-3 border-b-2 border-gold pb-1.5 text-[.8125rem] font-medium tracking-[.08em] text-[#04142a] uppercase">
                     Read the story <Arrow />
                   </span>
                 </div>
@@ -187,7 +177,7 @@ async function NewsContent() {
           </section>
         )}
 
-        <section aria-labelledby="all-title" className="px-4 pt-16 pb-16 min-[768px]:px-[124px] min-[768px]:pt-[96px] min-[768px]:pb-[110px]">
+        <section id="stories" aria-labelledby="all-title" className="scroll-mt-[96px] px-4 pt-16 pb-16 min-[768px]:px-[124px] min-[768px]:pt-[96px] min-[768px]:pb-[110px]">
           <div className="mx-auto w-full max-w-[1680px]">
             <h2 id="all-title" className="sr-only">
               All stories
@@ -195,6 +185,6 @@ async function NewsContent() {
             <NewsHub items={cards} spotlightId={spotlight?.id ?? ""} />
           </div>
         </section>
-    </>
+    </NewsFilterProvider>
   );
 }

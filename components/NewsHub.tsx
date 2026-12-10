@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import { useState } from "react";
+import { useNewsFilter } from "@/components/NewsFilter";
 
 export type NewsCard = {
   id: string;
@@ -20,13 +20,7 @@ export type NewsCard = {
   author?: string;
 };
 
-const FILTERS = [
-  { key: "All", label: "All" },
-  { key: "News", label: "News" },
-  { key: "Event", label: "Events" },
-  { key: "Blog", label: "Blog" },
-] as const;
-type Filter = (typeof FILTERS)[number]["key"];
+const LABEL = { News: "News", Event: "Events", Blog: "Blog posts" } as const;
 
 const PAGE = 9;
 
@@ -41,102 +35,47 @@ function Arrow() {
 const open = (n: NewsCard) => (n.external ? { href: n.href, target: "_blank", rel: "noopener noreferrer" } : { href: n.href });
 
 /**
- * All the stories: a bar that stays under the header with the kind of story and a search, then the cards in a grid
- * that shows nine at a time. The story in the spotlight above is left out of the grid while every kind is shown, so
- * it does not appear twice.
+ * All the stories, in a grid that shows nine at a time. The counters at the top of the page choose the kind of story. The
+ * story in the spotlight is left out of the grid while every kind is shown, so it does not appear twice.
  */
 export function NewsHub({ items, spotlightId }: { items: NewsCard[]; spotlightId: string }) {
-  const [filter, setFilter] = useState<Filter>("All");
-  const [query, setQuery] = useState("");
+  const { filter, setFilter } = useNewsFilter();
   const [count, setCount] = useState(PAGE);
-  const root = useRef<HTMLDivElement>(null);
 
-  // the bar sits just under the fixed header, whatever the header's height is at this width
-  useEffect(() => {
-    const set = () => {
-      const h = document.querySelector("header")?.getBoundingClientRect().height ?? 86;
-      root.current?.style.setProperty("--hdr", `${Math.round(h)}px`);
-    };
-    set();
-    window.addEventListener("resize", set);
-    return () => window.removeEventListener("resize", set);
-  }, []);
-
-  const counts = useMemo(() => {
-    const c: Record<Filter, number> = { All: items.length, News: 0, Event: 0, Blog: 0 };
-    for (const n of items) c[n.kind] += 1;
-    return c;
-  }, [items]);
-
-  const q = query.trim().toLowerCase();
-  const shown = items.filter(
-    (n) =>
-      (filter === "All" ? n.id !== spotlightId || q !== "" : n.kind === filter) &&
-      (!q || `${n.title} ${n.summary} ${n.author ?? ""}`.toLowerCase().includes(q)),
-  );
+  const shown = items.filter((n) => (filter === "All" ? n.id !== spotlightId : n.kind === filter));
   const visible = shown.slice(0, count);
 
+  // with only the spotlight story there is nothing more to list
+  if (filter === "All" && shown.length === 0) return null;
+
   return (
-    <div ref={root}>
-      {/* the bar stays under the header while the cards go by */}
-      <div className="sticky top-[var(--hdr,86px)] z-20 -mx-4 border-y border-[#082b52]/12 bg-white/95 px-4 backdrop-blur min-[768px]:-mx-[124px] min-[768px]:px-[124px]">
-        <div className="mx-auto flex w-full max-w-[1680px] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
-          <div role="group" aria-label="Show" className="flex flex-wrap gap-1.5">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                aria-pressed={filter === f.key}
-                onClick={() => {
-                  setFilter(f.key);
-                  setCount(PAGE);
-                }}
-                className={cn(
-                  "inline-flex min-h-11 cursor-pointer items-center gap-2 border px-5 text-[.8125rem] font-medium tracking-[.08em] uppercase transition-colors duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7fe0]",
-                  filter === f.key ? "border-[#04142a] bg-[#04142a] text-white" : "border-transparent text-[#082b52] hover:border-[#082b52]/30",
-                )}
-              >
-                {f.label}
-                <span className={cn("text-[11px] tabular-nums", filter === f.key ? "text-gold" : "text-[#082b52]/50")}>{counts[f.key]}</span>
-              </button>
-            ))}
-          </div>
-          <div className="relative w-full min-[640px]:w-[280px]">
-            <label htmlFor="news-search" className="sr-only">
-              Search the stories
-            </label>
-            <input
-              id="news-search"
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setCount(PAGE);
-              }}
-              placeholder="Search"
-              className="h-11 w-full border border-[#082b52]/25 bg-white px-4 pr-10 text-[15px] text-[#082b52] outline-none transition-colors duration-200 placeholder:text-[#082b52]/45 hover:border-[#082b52]/50 focus:border-gold [&::-webkit-search-cancel-button]:hidden"
-            />
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#082b52" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 opacity-60">
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="m15.5 15.5 5 5" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <p role="status" aria-live="polite" className="mt-8 text-right text-xs leading-4 tracking-[.15em] text-[#082b52] uppercase">
-        <span className="font-semibold">{shown.length}</span> {shown.length === 1 ? "story" : "stories"}
-      </p>
-
-      {visible.length === 0 ? (
-        <div className="mt-6 border border-dashed border-[#082b52]/25 px-6 py-16 text-center">
-          <p className="font-jost text-[24px] text-[#04142a]">Nothing matches</p>
-          <p className="mx-auto mt-2 max-w-[44ch] text-[16px] leading-[1.6] text-[#082b52]/75">Try another word, or choose All to see every story.</p>
+    <div>
+      {filter !== "All" && (
+        <p role="status" aria-live="polite" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-4 tracking-[.15em] text-[#082b52] uppercase">
+          <span>
+            Showing <span className="font-semibold text-gold">{LABEL[filter]}</span> · {shown.length}
+          </span>
           <button
             type="button"
             onClick={() => {
               setFilter("All");
-              setQuery("");
+              setCount(PAGE);
+            }}
+            className="min-h-11 cursor-pointer text-[11px] font-semibold tracking-[.14em] text-[#082b52] uppercase underline decoration-gold decoration-2 underline-offset-[5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b7fe0]"
+          >
+            Show all
+          </button>
+        </p>
+      )}
+
+      {visible.length === 0 ? (
+        <div className="mt-6 border border-dashed border-[#082b52]/25 px-6 py-16 text-center">
+          <p className="font-jost text-[24px] text-[#04142a]">Nothing here yet</p>
+          <p className="mx-auto mt-2 max-w-[44ch] text-[16px] leading-[1.6] text-[#082b52]/75">There are no stories of this kind yet. Check back soon.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setFilter("All");
             }}
             className="mt-6 inline-flex min-h-11 cursor-pointer items-center justify-center border border-[#082b52] px-6 text-[.8125rem] font-medium tracking-[.08em] text-[#082b52] uppercase outline-none transition-colors duration-300 hover:bg-[#082b52] hover:text-white focus-visible:bg-[#082b52] focus-visible:text-white"
           >
@@ -144,7 +83,7 @@ export function NewsHub({ items, spotlightId }: { items: NewsCard[]; spotlightId
           </button>
         </div>
       ) : (
-        <ul className="mt-6 grid gap-x-8 gap-y-14 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3">
+        <ul className="mt-8 grid gap-x-8 gap-y-14 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3">
           {visible.map((n) => (
             <li key={n.id}>
               <Link {...open(n)} className="group block h-full no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b7fe0]">
